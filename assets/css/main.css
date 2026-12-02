@@ -109,6 +109,7 @@ figure {
 }
 
 hr {
+  -moz-box-sizing: content-box;
   box-sizing: content-box;
   height: 0;
 }
@@ -180,6 +181,8 @@ input[type=number]::-webkit-outer-spin-button {
 
 input[type=search] {
   -webkit-appearance: textfield;
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
   box-sizing: content-box;
 }
 
@@ -290,16 +293,8 @@ hr {
   height: 0;
 }
 
-::-moz-selection {
-  background: #FFF498;
-}
-
 ::selection {
   background: #FFF498;
-}
-
-img::-moz-selection {
-  background: transparent;
 }
 
 img::selection {
@@ -393,8 +388,7 @@ textarea {
   right: 45px;
   bottom: 0;
   border: 10px solid #77acaa;
-  -webkit-animation: fadeInOut 1.6s linear infinite;
-          animation: fadeInOut 1.6s linear infinite;
+  animation: fadeInOut 1.6s linear infinite;
 }
 .preloader__text {
   position: absolute;
@@ -494,18 +488,6 @@ input[type=button]:focus {
   text-align: center;
 }
 
-@-webkit-keyframes fadeInOut {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
 @keyframes fadeInOut {
   0% {
     opacity: 1;
@@ -515,20 +497,6 @@ input[type=button]:focus {
   }
   100% {
     opacity: 1;
-  }
-}
-@-webkit-keyframes scrollDown {
-  0% {
-    transform: translate(-12px, 0px);
-    opacity: 0;
-  }
-  75% {
-    transform: translate(-12px, 45px);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-12px, 45px);
-    opacity: 0;
   }
 }
 @keyframes scrollDown {
@@ -543,14 +511,6 @@ input[type=button]:focus {
   100% {
     transform: translate(-12px, 45px);
     opacity: 0;
-  }
-}
-@-webkit-keyframes scaleUp {
-  0% {
-    transform: scale(0.95);
-  }
-  100% {
-    transform: scale(1);
   }
 }
 @keyframes scaleUp {
@@ -773,8 +733,7 @@ summary {
   transform: translate(-12px, 0px);
   width: 24px;
   fill: #77acaa;
-  -webkit-animation: scrollDown 1.6s infinite;
-          animation: scrollDown 1.6s infinite;
+  animation: scrollDown 1.6s infinite;
 }
 @media (min-width: 1440px) {
   .introduction::before {
@@ -786,8 +745,7 @@ summary {
 }
 @media (max-height: 540px) {
   .introduction__arrow {
-    -webkit-animation: none;
-            animation: none;
+    animation: none;
   }
 }
 
@@ -966,7 +924,7 @@ summary {
 /************************* Contact *************************/
 .contact {
   position: relative;
-  padding: 140px 0 60px 0;
+  padding: 60px 0;
   background-color: #fafafa;
 }
 .contact__wrapper {
@@ -1124,6 +1082,7 @@ summary {
   right: 500px;
   z-index: 0;
   opacity: 0.4;
+  -webkit-transform: translateX(0%);
   transform: translate(20%, -160px);
 }
 
@@ -1133,7 +1092,7 @@ summary {
   transition: 0.6s ease-in-out;
   opacity: 0;
   padding: 40px 0;
-  background: linear-gradient(180deg, rgb(250, 250, 250) 0%, #eef8f8 100%);
+  background: linear-gradient(180deg, #fafafa 0%, #eef8f8 100%);
   position: relative;
   height: 1600px;
   max-height: 500px;
@@ -1147,14 +1106,14 @@ summary {
 }
 
 .video-in-project {
-  max-width: calc((100vw - 100px) / 2);
+  max-width: calc((100vw - 100px)/2);
 }
 
 .project img {
   position: absolute;
   top: 100px;
   z-index: 1;
-  left: calc((100vw - 980px) / 2 - 200px);
+  left: calc(((100vw - 980px)/2) - 200px);
 }
 
 .project .project-copy-container {
@@ -1162,7 +1121,7 @@ summary {
   z-index: 2;
   display: flex;
   width: 600px;
-  margin-left: calc((100vw - 980px) / 2);
+  margin-left: calc((100vw - 980px)/2);
   gap: 2rem;
 }
 .project .project-copy {
@@ -1170,8 +1129,6 @@ summary {
   font-weight: 500;
   color: #444;
   padding-right: 2rem;
-  height: -webkit-fit-content;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .project .project-copy:first-child {
@@ -1342,26 +1299,14 @@ summary {
   }
 }
 
-/************************* Hellmann *************************/
-
-.web-design.sojournal.hellmann .project img {
-  top: 130px;
-  z-index: 1;
-  left: 50%;
-  max-width: 170%;
-  transform: translateX(-40%);
-  max-height: 1300px;
+/************************* Symmedia *************************/
+.web-design.sojournal.symmedia .circle {
+  top: 100px;
+  width: 1500px;
+  height: 1500px;
+  background-image: linear-gradient(to right, #acf2fc, #f5d3d8, #d3f5e8, #acf2fc);
 }
 
- .web-design.hellmann .web-design__visual .circle {
-    background-image: linear-gradient(to left, #fb858766, #8fb4f7b8, #ffffff7a);
-    transform: translate(0, 0);
-    top: -90px;
-    right: 20%;
-    z-index: -1;
-    width: 800px;
-    height: 800px;
-  }
 /************************* Sojournal *************************/
 .web-design.sojournal {
   height: auto;
@@ -1384,8 +1329,8 @@ summary {
   transform: translateX(50%);
 }
 .web-design.sojournal .circle {
-  width: 1200px;
-  height: 1200px;
+  width: 100%;
+  height: 100%;
 }
 .web-design.sojournal .project {
   max-height: 800px;
@@ -1502,7 +1447,7 @@ summary {
   max-height: 1200px;
 }
 .web-design.abk .project {
-  background: linear-gradient(180deg, rgb(250, 250, 250) 0%, #e2f0fb 100%);
+  background: linear-gradient(180deg, #fafafa 0%, #e2f0fb 100%);
 }
 .web-design.abk .project img {
   left: -180px;
@@ -1545,8 +1490,6 @@ summary {
   font-weight: 500;
   color: #444;
   padding-right: 2rem;
-  height: -webkit-fit-content;
-  height: -moz-fit-content;
   height: fit-content;
 }
 .intro-text p:first-child {
@@ -1566,4 +1509,4 @@ summary {
   section.web-design {
     padding: 200px 0 0 0;
   }
-}/*# sourceMappingURL=main.css.map */
+}
