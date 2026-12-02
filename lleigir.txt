@@ -1,0 +1,4 @@
+El portfoli està allotjat al meu compte de github/gitpages.
+El domini està comprat a CDMON.
+Per a treure hellmann només he de canviar la branch a main en aquesta adreça:
+https://github.com/masadeus/portfolio/settings/pages

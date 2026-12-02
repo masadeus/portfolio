@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Watch Sass",
+      "type": "shell",
+      "command": "sass",
+      "args": [
+        "--watch",
+        "--no-source-map",
+        "assets/css/main.sass:assets/css/main.css"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "sass",
+        "pattern": {
+          "regexp": "^(.*):(\\d+):(\\d+): (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Sass is watching for changes",
+          "endsPattern": "Sass is watching for changes"
+        }
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}
