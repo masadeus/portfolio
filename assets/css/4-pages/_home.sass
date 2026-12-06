@@ -10,7 +10,7 @@ menu,
 nav,
 section,
 summary
-	overflow-x: clip
+	//overflow-x: clip
 
 /************************* Introduction *************************/
 
@@ -118,9 +118,10 @@ summary
 
 	&__visual
 		position: absolute
-		left: 45px
+		left: -100px
 		bottom: 0
 		z-index: 2
+		max-width: 80%
 
 	&__content
 		position: relative
@@ -135,6 +136,13 @@ summary
 			left: 0
 			font-size: 30px
 			font-family: 'Allura', cursive
+	.circle
+			height: 100%
+			width: 70%
+			top: 150px
+			z-index: 1
+			right: 605px
+			background-image: linear-gradient(to right, #d3fbfc, #dbe7fb)
 
 	@media (max-width: 991px)
 

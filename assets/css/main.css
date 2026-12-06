@@ -457,6 +457,46 @@ input[type=button]:focus {
   border-color: #a7c9c8;
 }
 
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.frame-button {
+  position: relative;
+  align-items: center;
+  min-width: 10px;
+  height: 36px;
+  padding: 8px 24px;
+  box-sizing: border-box;
+  isolation: isolate;
+  color: #212121;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.frame-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.frame-button span {
+  position: relative;
+  z-index: 1;
+}
+.frame-button svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .blurb--framed {
   padding: 15px 0;
   background-color: #fafafa;
@@ -653,19 +693,24 @@ input[type=button]:focus {
   overflow: hidden;
 }
 
-article,
-aside,
-details,
-figcaption,
-footer,
-header,
-hgroup,
-main,
-menu,
-nav,
-section,
-summary {
-  overflow-x: clip;
+.image-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 100%;
+  margin: 24px 0;
+}
+@media (max-width: 600px) {
+  .image-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.image-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  box-shadow: 0 10px 20px -6px rgba(0, 0, 0, 0.25);
 }
 
 /************************* Introduction *************************/
@@ -772,9 +817,10 @@ summary {
 }
 .about__visual {
   position: absolute;
-  left: 45px;
+  left: -100px;
   bottom: 0;
   z-index: 2;
+  max-width: 80%;
 }
 .about__content {
   position: relative;
@@ -789,6 +835,14 @@ summary {
   left: 0;
   font-size: 30px;
   font-family: "Allura", cursive;
+}
+.about .circle {
+  height: 100%;
+  width: 70%;
+  top: 150px;
+  z-index: 1;
+  right: 605px;
+  background-image: linear-gradient(to right, #d3fbfc, #dbe7fb);
 }
 @media (max-width: 991px) {
   .about {
