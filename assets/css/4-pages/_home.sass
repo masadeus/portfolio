@@ -200,6 +200,12 @@ summary
 			width: 523px
 			height: 376px
 
+// Thin line between projects, like the one under the hero
+// (drawn at the bottom of each project, so it stays above the next project's visual)
+.web-design:has(+ .web-design),
+.web-design:has(+ .contact)
+	border-bottom: 1px solid #333
+
 /************************* Contact *************************/
 
 .contact
@@ -545,11 +551,11 @@ summary
 .web-design.sojournal.symmedia
 	// Centered behind the phones; lilac to mint, same pastel lightness as the other circles
 	.web-design__visual .circle
-		top: 315px
-		left: 900px
+		top: 420px
+		left: 780px
 		right: auto
-		width: 820px
-		height: 820px
+		width: 980px
+		height: 980px
 		background-image: linear-gradient(to right, #e6dcfb, #d6ecf7, #d3f5e8)
 		opacity: .7
 		transform: translate(-50%, -50%)
@@ -557,10 +563,10 @@ summary
 
 	@media (max-width: 767px)
 		.web-design__visual .circle
-			top: -137px
-			left: 350px
-			width: 460px
-			height: 460px
+			top: -90px
+			left: 320px
+			width: 540px
+			height: 540px
 
 /************************* Sojournal *************************/
 
@@ -659,7 +665,7 @@ summary
 
 	@media (max-width: 767px)
 		padding: 0 0 100px 0
-		margin-top: 500px
+		margin-top: 580px
 
 		.web-design__visual
 			width: 600px
