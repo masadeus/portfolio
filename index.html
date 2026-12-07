@@ -14,39 +14,49 @@
 
 <body>
 
-	<!-- SECTION: Navigation -->
-	<!-- <div id="top" class="navigation">
-		<div class="navigation__wrapper wrapper--large">
-			<a class="navigation__logo logo" href="#0">AM</a>
-			<nav class="navigation__container">
-				<ul class="navigation__list">
-					<li><a href="#about">About</a></li>
-					<li><a href="#work">Work</a></li>
-					<li><a href="#contact">Contact</a></li>
-				</ul>
-			</nav>
+	<!-- SECTION: Top bar -->
+	<div class="topbar">
+		<div class="topbar__inner wrapper--large">
+			<a class="topbar__name" href="#top">Albert Mas</a>
+			<div class="topbar__actions">
+				<div class="topbar__lang" role="group" aria-label="Language" data-i18n-aria="language">
+					<button type="button" class="topbar__lang-btn" data-lang="en" lang="en">EN</button>
+					<button type="button" class="topbar__lang-btn" data-lang="de" lang="de">DE</button>
+				</div>
+				<a class="topbar__icon" href="https://www.linkedin.com/in/masalbert/" target="_blank" rel="noopener"
+					aria-label="LinkedIn profile" data-i18n-aria="linkedin" title="LinkedIn" data-i18n-title="linkedin">
+					<img src="assets/img/LI-In-Bug.png" alt="">
+				</a>
+				<a class="topbar__icon topbar__icon--mail" href="mailto:almaslac@gmail.com"
+					aria-label="Email me" data-i18n-aria="email" title="Email me" data-i18n-title="email">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+						<path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+					</svg>
+				</a>
+			</div>
 		</div>
-	</div> -->
-	<!-- END SECTION: Navigation -->
+	</div>
+	<!-- END SECTION: Top bar -->
 	<!-- SECTION: Hero / About me -->
 	<header id="top" class="home-hero">
 		<div class="home-hero__inner wrapper--large">
 			<div class="home-hero__copy">
 				<p class="cs-eyebrow">Albert Mas · Portfolio</p>
-				<h1 class="home-hero__title">Hi, I'm Albert.<br>I design digital products.</h1>
+				<h1 class="home-hero__title" data-i18n="heroTitle">Hi, I'm Albert.<br>I design digital products.</h1>
 				<p class="home-hero__lead">
 					<span class="home-hero__wrap" aria-hidden="true"></span>
-					With over 12 years of experience in UX/UI design, specialized in SaaS applications,
+					<span data-i18n="heroLead">With over 12 years of experience in UX/UI design, specialized in SaaS applications,
 					I create user-friendly, engaging and accessible digital products that solve real problems
-					and add value for customers and businesses.
+					and add value for customers and businesses.</span>
 				</p>
 
-				<a class="transform-link home-hero__link" href="#work">See my work</a>
+				<a class="transform-link home-hero__link" href="#work" data-i18n="seeWork">See my work</a>
 			</div>
 
 			<figure class="home-hero__visual">
 				<div class="home-hero__circle" aria-hidden="true"></div>
-				<img src="assets/img/Albert 2026.png" alt="Portrait of Albert Mas">
+				<img src="assets/img/Albert 2026.png" alt="Portrait of Albert Mas" data-i18n-alt="portrait">
 			</figure>
 		</div>
 	</header>
@@ -59,8 +69,8 @@
 				<div class="web-design__content blurb">
 					<h2 class="blurb__heading">symmedia HUB</br>
 					</h2>
-					<p class="blurb__copy blurb__copy--tight">A SaaS tool for secure remote servicing of industrial machines</p>
-					<a class="transform-link" href="#0">Check it out</a>
+					<p class="blurb__copy blurb__copy--tight" data-i18n="symmediaShort">A SaaS tool for secure remote servicing of industrial machines</p>
+					<a class="transform-link" href="#0" data-i18n="checkItOut">Check it out</a>
 				</div>
 			</div>
 			<figure class="web-design__visual">
@@ -70,13 +80,13 @@
 			<div class="project">
 				<div class="project-copy-container">
 					<div class="project-copy">
-						<p>
+						<p data-i18n="symmedia1">
 							The <a href="https://symmedia.de/" target="_blank" rel="noopener"> Symmedia Hub</a> is a platform
 							that securely connects machine manufacturers, operators, and service partners.
 						</p>
 					</div>
 					<div class="project-copy">
-						<p>
+						<p data-i18n="symmedia2">
 							As a Lead Product Designer, I was responsible for the UX and UI design of the platform, too much to
 							explain in just one sentence. You can check a UX case study or a UI case study of the project.
 						</p>
@@ -113,9 +123,9 @@
 				<div class="web-design__content blurb">
 					<h2 class="blurb__heading">Automat.li</h2>
 					<h2 class="blurb__heading">UX/UI Design</h2>
-					<p class="blurb__copy blurb__copy--tight">Automat.li is an app for invoice approval and accounting
+					<p class="blurb__copy blurb__copy--tight" data-i18n="automatliShort">Automat.li is an app for invoice approval and accounting
 					</p>
-					<a class="transform-link" href="#0">Check it out</a>
+					<a class="transform-link" href="#0" data-i18n="checkItOut">Check it out</a>
 				</div>
 			</div>
 			<figure class="web-design__visual">
@@ -125,22 +135,22 @@
 			<div class="project">
 				<div class="project-copy-container">
 					<div class="project-copy">
-						<p>
+						<p data-i18n="automatli1">
 							Designing complex applications is exciting. It entails creating new things that have never
 							been done before.
 							Understanding users takes some good user research in order to build their
 							mental models and group them into personas.
 						</p>
-						<p>
+						<p data-i18n="automatli2">
 							Complex workflows require creative solutions in order to keep
 							the context visible and cognitive load low.
 						</p>
-						<p>
+						<p data-i18n="automatli3">
 							It is undoubtedly a challenging, but also a gratifying process.
 						</p>
 					</div>
 					<div class="project-copy">
-						<p>
+						<p data-i18n="automatli4">
 							Automat.li is one of these complex applications.
 							I have been responsible not only for the User Experience
 							but also for the UI design and Front-End development.
@@ -164,7 +174,7 @@
 					<h2 class="blurb__heading">HeRo</br></h2>
 					<h2 class="blurb__heading">UX/UI Design</h2>
 					<p class="blurb__copy blurb__copy--tight">HeRo is the TMS from Hellmann</p>
-					<a class="transform-link" href="#0">Check it out</a>
+					<a class="transform-link" href="#0" data-i18n="checkItOut">Check it out</a>
 				</div>
 			</div>
 			<figure class="web-design__visual">
@@ -201,8 +211,8 @@
 					<h2 class="blurb__heading">Sojournal</br>
 						<!--<h2 class="blurb__heading">FE development-->
 					</h2>
-					<p class="blurb__copy blurb__copy--tight">Sojournal is an online trends magazine</p>
-					<a class="transform-link" href="#0">Check it out</a>
+					<p class="blurb__copy blurb__copy--tight" data-i18n="sojournalShort">Sojournal is an online trends magazine</p>
+					<a class="transform-link" href="#0" data-i18n="checkItOut">Check it out</a>
 				</div>
 			</div>
 			<figure class="web-design__visual">
@@ -212,18 +222,18 @@
 			<div class="project">
 				<div class="project-copy-container">
 					<div class="project-copy">
-						<p>
+						<p data-i18n="sojournal1">
 							Sojournal is an interior design magazine curating spaces, designers, and trends that inspire
 							us. Sojournal is a place for the urban, connected
 							culture, looking for inspiration beyond mainstream.
 						</p>
 					</div>
 					<div class="project-copy">
-						<p>
+						<p data-i18n="sojournal2">
 							For <a href="https://sojournal.de/" target="_blank" rel="noopener"> Sojournal</a> I
 							implemented the Front-End of the magazine and of the online shop.
 						</p>
-						<p>
+						<p data-i18n="sojournal3">
 							On the server-side we used a CMS created by
 							<a href="https://yoocon.de/" target="_blank" rel="noopener">Yoocon Studio</a>
 							in Berlin.
@@ -242,10 +252,10 @@
 				<div class="web-design__content blurb">
 					<h2 class="blurb__heading">ABK</h2>
 					<h2 class="blurb__heading">UX/UI Design</h2>
-					<p class="blurb__copy blurb__copy--tight">ABK is the State Academy
+					<p class="blurb__copy blurb__copy--tight" data-i18n="abkShort">ABK is the State Academy
 						for Fine Arts in Stuttgart
 					</p>
-					<a class="transform-link" href="#0">Check it out</a>
+					<a class="transform-link" href="#0" data-i18n="checkItOut">Check it out</a>
 				</div>
 			</div>
 			<figure class="web-design__visual">
@@ -255,7 +265,7 @@
 			<div class="project">
 				<div class="project-copy-container">
 					<div class="project-copy">
-						<p>
+						<p data-i18n="abk1">
 							During my time at <a href="https://cdlx.de/" target="_blank" rel="noopener">CDLX</a>, I made
 							the
 							proposal for the ABK website. Making use of generative design, it was a radical approach to
@@ -263,7 +273,7 @@
 							chaos and harmony.
 
 						</p>
-						<p>
+						<p data-i18n="abk2">
 							I wanted to create an
 							ever-evolving interface that would be generated from different variables like, for example,
 							the
@@ -272,11 +282,11 @@
 
 					</div>
 					<div class="project-copy">
-						<p>
+						<p data-i18n="abk3">
 							UX terms like “recognition” don't play much of a role. Instead, the composition and
 							hierarchy of the individually generated interface elements will seamlessly guide the user.
 						</p>
-						<p>
+						<p data-i18n="abk4">
 							To give the UI a structural framework, I designed a grid whose proportions were based on the
 							golden
 							ratio where the
@@ -293,10 +303,10 @@
 
 		<!-- SECTION: Contact -->
 		<section id="contact" class="contact">
-			<h2 class="contact__heading title">Contact Me</h2>
+			<h2 class="contact__heading title" data-i18n="contactTitle">Contact Me</h2>
 			<div class="contact__wrapper wrapper--large">
 				<div class="contact__visual">
-					<img class="contact-text" src="assets/img/contact-visual.svg" alt="Contact data">
+					<img class="contact-text" src="assets/img/contact-visual.svg" alt="Contact data" data-i18n-src="contactImage" data-i18n-alt="contactAlt">
 					<a href="https://www.linkedin.com/in/masalbert/" target="_blank"><img class="linkedin"
 							src="assets/img/LI-In-Bug.png" alt="linkedin link"></a>
 				</div>
@@ -326,6 +336,7 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
 	<!-- jQuery local fallback -->
 	<script>window.jQuery || document.write( '<script src="assets/js/vendor/jquery-2.2.4.min.js"><\/script>' )</script>
+	<script src="assets/js/i18n.js"></script>
 	<script src="assets/js/new-functions.js"></script>
 	<script>
 		// Always open the page at the top: no jumping to a project because of
@@ -351,8 +362,21 @@
 			heroWrap.style.shapeOutside = `circle(${ r + 28 }px at ${ x }px ${ y }px)`
 		}
 		wrapLeadAroundCircle()
+		document.addEventListener( 'languagechange', wrapLeadAroundCircle )
 		window.addEventListener( 'resize', wrapLeadAroundCircle )
 		window.addEventListener( 'load', wrapLeadAroundCircle )
+
+		// Top bar gets a background once the page scrolls
+		const topbar = document.querySelector( '.topbar' )
+		const updateTopbar = () => topbar.classList.toggle( 'topbar--scrolled', window.scrollY > 10 )
+		updateTopbar()
+		window.addEventListener( 'scroll', updateTopbar, { passive: true } )
+
+		// "Albert Mas" in the top bar scrolls back up without adding #top to the address
+		document.querySelector( '.topbar__name' ).addEventListener( 'click', event => {
+			event.preventDefault()
+			window.scrollTo( { top: 0, behavior: 'smooth' } )
+		} )
 
 		// "See my work" scrolls down without adding #work to the address
 		document.querySelector( '.home-hero__link' ).addEventListener( 'click', event => {

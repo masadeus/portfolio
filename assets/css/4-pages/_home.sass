@@ -47,6 +47,11 @@ summary
 		line-height: 1.22
 		letter-spacing: -2px
 
+		// The German title is longer: a bit smaller, and allowed to reach over the circle
+		&:lang(de)
+			width: 130%
+			font-size: 72px
+
 	&__lead
 		max-width: 520px
 		margin-bottom: 44px
@@ -90,8 +95,9 @@ summary
 		opacity: .8
 
 	@media (max-width: 1199px)
-		&__title
-			font-size: 64px
+		&__title,
+		&__title:lang(de)
+			font-size: 60px
 
 	@media (max-width: 991px)
 		&__inner
@@ -101,7 +107,7 @@ summary
 			max-height: none
 
 		&__copy
-			padding: 60px 0 20px
+			padding: 110px 0 20px
 
 		&__title
 			font-size: 64px
@@ -121,8 +127,10 @@ summary
 			aspect-ratio: 1
 
 	@media (max-width: 767px)
-		&__title
-			font-size: 46px
+		&__title,
+		&__title:lang(de)
+			width: auto
+			font-size: 42px
 
 		&__lead
 			font-size: 17px

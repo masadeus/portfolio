@@ -9,14 +9,14 @@ for ( const section of sections) {
                 section.querySelector( '.web-design__visual' ).classList.toggle( 'move-out-side' )
             }
             if ( section.querySelector( '.project' ).classList.contains('shown') ) {
-                section.querySelector( '.transform-link' ).innerText = "Seen enough!"
+                section.querySelector( '.transform-link' ).innerHTML = window.i18n ? window.i18n.t( 'seenEnough' ) : "Seen enough!"
                 if ( window.innerWidth >= 767 ) {
                     section.scrollIntoView( { block: "end", inline: "start" } )
                 } else {
                     section.querySelector( ".web-design__content" ).scrollIntoView( { block: "start", inline: "end" } )
                 }
             } else {
-                section.querySelector( '.transform-link' ).innerText = "Check it out"
+                section.querySelector( '.transform-link' ).innerHTML = window.i18n ? window.i18n.t( 'checkItOut' ) : "Check it out"
             }
         }
     } )
