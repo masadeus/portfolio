@@ -3,50 +3,523 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Symmedia Hub -> Operator Onboarding Process | Albert Mas</title>
+	<title>Symmedia Hub: Operator Onboarding | UX Case Study | Albert Mas</title>
+	<meta name="description" content="UX case study by Albert Mas: redesigning the Symmedia Hub onboarding so machine operators can sign up and get started on their own.">
 	<link rel="stylesheet" href="../assets/css/main.css">
 </head>
-<body>
-	<main class="wrapper--small">
-		<a class="transform-link" href="../index.html">Back to portfolio</a>
-		<h1 class="title">Symmedia Hub <br>Operator Onboarding Process</h1>
+<body class="case-study">
 
-		<section>
-			<h2>Symmedia Hub</h2>
-			<p>
-				Symmedia Hub is a SaaS platform that securely connects machine manufacturers, operators, and service
-				partners. Machine manufacturers used the Hub to service equipment for hundreds of customers. We wanted to
-				give machine operators a way to adopt the Hub directly, which could mean onboarding thousands of new
-				customers.
+	<header class="cs-hero">
+		<div class="wrapper--small">
+			<a class="transform-link" href="../index.html">Back to portfolio</a>
+			<p class="cs-eyebrow">UX case study · Symmedia Hub</p>
+			<h1 class="cs-hero__title">Operator onboarding</h1>
+			<p class="cs-hero__lead">
+				Redesigning the onboarding of an industrial SaaS platform so that operator company users can sign up,
+				see the value and get started on their own, without a consultant.
 			</p>
-		</section>
 
-		<section>
-			<h2>The challenges</h2>
+			<dl class="cs-facts">
+				<div class="cs-facts__item">
+					<dt>My role</dt>
+					<dd>Lead Product Designer</dd>
+				</div>
+				<div class="cs-facts__item">
+					<dt>Scope</dt>
+					<dd>Heuristic review, discovery workshops, research synthesis, journey mapping, user flows, wireframes, prototyping, UI design</dd>
+				</div>
+				<div class="cs-facts__item">
+					<dt>Context</dt>
+					<dd>Part of the Symmedia Hub redesign (web app and mobile), running alongside the introduction of AI features, which became a key part of the onboarding</dd>
+				</div>
+				<!-- TODO: add a Timeline item (the workshops were in May 2024) and, if you want, who you worked with -->
+			</dl>
 
-			<h3>Confusing first steps</h3>
-			<p>New users often struggled to set up their accounts and understand what they could do with the Hub.</p>
-			<div class="image-pair">
-				<img src="../assets/img/symmedia/ux-workshop-where-to-start.png"
-					alt="Hub home screen &quot;Where to start&quot; annotated with workshop notes on requirements for each onboarding step">
-				<img src="../assets/img/symmedia/ux-workshop-workflow-diagram.png"
-					alt="Current onboarding workflow diagram showing how a newly created tenant moves between onboarding steps">
+			<div class="cs-summary">
+				<p class="cs-summary__label">In short</p>
+				<ul class="cs-summary__list">
+					<li><strong>The problem:</strong> a complicated, consultant-dependent onboarding kept operator acquisition and conversion low, and couldn’t scale to thousands of new customers.</li>
+					<li><strong>What I did:</strong> I led the UX and UI end to end, redesigning the onboarding as part of the wider Symmedia Hub redesign, and moved the teams toward a shared picture of the user.</li>
+					<li><strong>Where it ended up:</strong> a redesigned, role-based and value-first onboarding with an always-available AI assistant, reviewed with stakeholders, taken into development with the engineers, and handed over with a testing strategy for after the release.</li>
+				</ul>
+			</div>
+		</div>
+		<div class="cs-hero__circle" aria-hidden="true"></div>
+	</header>
+
+	<main class="cs-body wrapper--small">
+
+		<!-- 01 · OVERVIEW -->
+		<section class="cs-section" id="overview">
+			<p class="cs-section__number">01 · Overview</p>
+			<h2 class="cs-section__title">From a few dozen manufacturers to thousands of operators</h2>
+			<div class="cs-columns">
+				<p class="cs-dropcap">
+					Symmedia Hub is a SaaS platform that securely connects machine manufacturers, operators, and service
+					partners. Machine manufacturers use the Hub to service equipment for hundreds of customers, usually
+					offering it to them as a service tool under their own brand.
+				</p>
+				<p>
+					We wanted machine operators to get started with the Hub on their own. By making it easier for them to
+					sign up directly and see the value of adding their own equipment, we saw an opportunity to turn
+					thousands of operators into paying customers.
+				</p>
 			</div>
 
-			<h3>Consultant-led onboarding</h3>
-			<p>
-				A Symmedia consultant typically set up the Hub for each customer and walked them through the main
-				features. This worked with a small number of machine manufacturers, but it would be difficult to scale to
-				thousands of operators.
+			<blockquote class="cs-brief">
+				<span class="cs-brief__label">The brief</span>
+				Improve first-session activation with a value-first, low-friction onboarding, without sacrificing the
+				configuration flexibility that power users depend on.
+			</blockquote>
+		</section>
+
+		<!-- 02 · CHALLENGES -->
+		<section class="cs-section" id="challenges">
+			<p class="cs-section__number">02 · The challenges</p>
+			<h2 class="cs-section__title">Before asking for commitment, we needed to show value</h2>
+
+			<div class="cs-cards cs-cards--four">
+				<article class="cs-card">
+					<h3 class="cs-card__title">Confusing first steps</h3>
+					<p>New users often struggled to set up their accounts and understand what they could do with the Hub.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">Consultant-led onboarding</h3>
+					<p>
+						A Symmedia consultant set up the Hub for each customer and walked them through it. That worked for a few
+						manufacturers, but it wouldn’t scale to thousands of operators.
+					</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">White-label onboarding</h3>
+					<p>
+						Operators knew the Hub under their manufacturer’s brand. When they met it as Symmedia Hub, they didn’t
+						recognize it, which hurt trust and conversion.
+					</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">Limited, fragmented view of the user</h3>
+					<p>
+						Symmedia knew machine manufacturers well, but not operator companies. And inside the company, everyone
+						pictured a different “user.”
+					</p>
+				</article>
+			</div>
+
+			<div class="cs-band">
+				<div class="cs-band__inner">
+					<p class="cs-band__label">A very confusing onboarding experience</p>
+					<div class="cs-bento cs-bento--pair">
+						<figure class="cs-figure">
+						<img src="../assets/img/symmedia/ux-workshop-where-to-start.png"
+							alt="Hub home screen &quot;Where to start&quot; annotated with workshop notes on requirements for each onboarding step">
+						<figcaption>The existing “Where to start” screen lacked hierarchy, and it was confusing: many of the cards’ calls to action needed a previous step to be completed first.</figcaption>
+				</figure>
+						<figure class="cs-figure">
+						<img src="../assets/img/symmedia/ux-workshop-workflow-diagram.png"
+							alt="The onboarding workflow diagram showed how confusing and messy the onboarding was">
+						<figcaption>How a newly created tenant moved through the onboarding steps.</figcaption>
+					</figure>
+				<!--
+						<figure class="cs-figure">
+						<img src="../assets/img/symmedia/case-study/journey-map-workshop.png"
+							alt="User journey map of a newly created tenant: activities, thoughts, emotions and opportunities across homepage, create facility, accept asset proposal, customize assets and invite colleagues">
+						<figcaption>The journey of a newly created tenant: what they do, think and feel at each step, and where we could improve it.</figcaption>
+				</figure>
+						<figure class="cs-figure">
+						<img src="../assets/img/symmedia/case-study/ux-issues-heuristics.png"
+							alt="Table of UX issues mapped to the usability heuristics they break, with explanations, possible solutions, relevance and effort">
+						<figcaption>UX issues mapped to the heuristics they break, with possible solutions rated by relevance and effort.</figcaption>
+				</figure>
+			-->
+
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 03 · APPROACH -->
+		<section class="cs-section" id="approach">
+			<p class="cs-section__number">03 · My role and approach</p>
+			<h2 class="cs-section__title">Making the Hub more user-centered</h2>
+			<div class="cs-columns">
+				<div>
+					<p class="cs-dropcap">
+						I worked on three projects in parallel: onboarding, the Symmedia Hub redesign, and an AI assistant for
+						common workflows. What we learned in any one project could shape decisions in the other two. That gave me
+						room to rethink how operator company users learn across the Hub, including how workflows are designed and
+						where the AI assistant could help.
+					</p>
+				</div>
+				<div>
+					<p>
+						Product development at Symmedia had been driven largely by pitches: stakeholders proposed features,
+						and the selected ideas moved into development. I joined to make the Hub more user-centered, helping
+						teams use real user needs to frame problems, evaluate ideas and decide what to build.
+					</p>
+				</div>
+			</div>
+
+			<p class="cs-narrow cs-lead-in">
+				I brought stakeholders from across the company into the process: aligning on goals, inviting them to the
+				workshops, and reviewing the concept with them as it evolved.
 			</p>
 
-			<h3>White-label onboarding</h3>
-			<p>
-				Machine manufacturers could offer the Hub under their own brand as a service tool for the equipment they
-				sold. When operators encountered it as Symmedia Hub, they didn’t recognize it as the platform they already
-				used. That made it harder to build trust and negatively affected the conversion rate.
+			<div class="cs-groundwork">
+				<h3 class="cs-subtitle">Groundwork before the workshops</h3>
+				<ul class="cs-list">
+					<li><strong>Heuristic review.</strong> When I joined Symmedia, I audited the Hub on desktop and mobile. Unclear hierarchy, competing calls to action, duplicate workflows and unclear navigation surfaced fast, and those findings became an input for this project.</li>
+					<li><strong>Existing research.</strong> I built on the interviews and user tests done by our UX researcher, plus customer feedback.</li>
+				</ul>
+			</div>
+
+			<h3 class="cs-subtitle">Building a shared understanding of the user</h3>
+			<p class="cs-narrow">
+				Symmedia had mostly worked with machine manufacturers, so our knowledge of operator companies was limited.
+				Inside the company, the picture of “the user” also varied a lot from person to person, and much of it came
+				from personal impressions rather than research.
 			</p>
+			<p class="cs-narrow">
+				Before the kick-off, I ran an empathy workshop: small groups created proto-personas from their assumptions.
+				Comparing them showed that each group had been picturing a different person when they said “the user.” We
+				then checked the proto-personas against a research-based persona, which gave us a shared reference point
+				for the kick-off.
+			</p>
+			<figure class="cs-figure cs-figure--wide">
+				<img src="../assets/img/symmedia/case-study/empathy-workshop-proto-personas.png"
+					alt="Empathy workshop board: two teams building proto-personas from their assumptions about the operator">
+				<figcaption>Empathy workshop: two teams, two very different “users.”</figcaption>
+			</figure>
+			<figure class="cs-figure cs-figure--wide">
+				<img src="../assets/img/symmedia/case-study/persona-stefan-becker.png"
+					alt="Persona card (in German) for Stefan Becker, Werkzeugmacher (tool maker): biography, context, personality and core tasks">
+				<figcaption>The research-based persona we used as a shared reference: Stefan Becker, tool maker.</figcaption>
+			</figure>
 		</section>
+
+		<!-- 04 · DEFINE -->
+		<section class="cs-section" id="define">
+			<p class="cs-section__number">04 · Workshop, session 1</p>
+			<h2 class="cs-section__title">Defining what operators need</h2>
+			<p class="cs-narrow">
+				I structured a two-session Design Thinking kick-off around the Double Diamond, with around ten participants from across the company. In the first session, we
+				mapped the journey of a newly created operator tenant to find the pain points, surfaced our assumptions and
+				agreed on the key needs onboarding should address.
+			</p>
+
+			<figure class="cs-figure cs-figure--wide">
+				<a class="cs-zoom" href="../assets/img/symmedia/case-study/user-journey-stakeholder-workshop.png" target="_blank" rel="noopener" aria-label="Enlarge image">
+					<img src="../assets/img/symmedia/case-study/user-journey-stakeholder-workshop.png"
+						alt="User journey board from the stakeholder workshop: activities, thoughts and pain points across homepage, accepting an asset proposal, editing asset info, creating a facility, adding an asset and edge-device steps">
+				</a>
+				<figcaption>The user journey created in collaboration with the workshop participants.</figcaption>
+			</figure>
+
+			<h3 class="cs-subtitle">Workshop output: user needs</h3>
+			<ol class="cs-needs">
+				<li>
+					<h4>Understand what the Hub offers</h4>
+					<p>“What can I do with the Hub, and how can it help me manage or service my equipment?”</p>
+				</li>
+				<li>
+					<h4>Stay oriented throughout onboarding</h4>
+					<p>“Where am I in the setup, what am I doing at this step, and what should I do next?”</p>
+				</li>
+				<li>
+					<h4>Understand the costs and available applications for a proposed machine</h4>
+					<p>“Where can I see the associated costs, and which applications are available for this machine?”</p>
+				</li>
+				<!-- Need 04 hidden for now (not addressed in the concept):
+				<li>
+					<h4>Know which details can be edited on a proposed machine</h4>
+					<p>“Can I edit the details of a machine my service provider proposed, and which ones?”</p>
+				</li>
+				-->
+			</ol>
+			<p class="cs-note">And one finding shaped everything that followed: different roles have different needs.</p>
+		</section>
+
+		<!-- 05 · DEVELOP -->
+		<section class="cs-section" id="develop">
+			<p class="cs-section__number">05 · Workshop, session 2</p>
+			<h2 class="cs-section__title">Developing an onboarding concept together</h2>
+			<p class="cs-narrow">
+				In the second session, we generated ideas in response to those needs and aligned the business goals with the
+				user needs. I wanted the group to leave with a concept they had shaped themselves, and enough direction for me
+				to take it into prototyping.
+			</p>
+
+			<figure class="cs-figure cs-figure--wide">
+				<a class="cs-zoom" href="../assets/img/symmedia/case-study/workshop2-divergent-stage.png" target="_blank" rel="noopener" aria-label="Enlarge image">
+					<img src="../assets/img/symmedia/case-study/workshop2-divergent-stage.png"
+						alt="Divergent stage board: instructions and user needs on the left, and each participant's sketches, flows and notes in their own area">
+				</a>
+				<figcaption>Divergent stage: solution brainstorming.</figcaption>
+			</figure>
+
+			<h3 class="cs-subtitle">What came out of it</h3>
+			<ul class="cs-tags">
+				<li>Self-onboarding</li>
+				<li>Free trial</li>
+				<li>A constant link between the white-label tool and the Hub</li>
+				<li>Easier sign-in, not limited to Microsoft</li>
+				<li>Start right away, add data step by step</li>
+			</ul>
+
+			<ul class="cs-list cs-narrow cs-lead-in">
+				<li><strong>The next days:</strong> together with three or four of the participants, I mapped the ideas by affinity, then selected and refined them.</li>
+			</ul>
+
+			<aside class="cs-aside cs-aside--output">
+				<strong>Output of the workshop:</strong> not a finished concept yet, but a clear direction and a set of strong
+				solutions, which I used to design a more definite concept.
+			</aside>
+
+			<aside class="cs-aside">
+				<strong>Lessons learned:</strong> Workshops like this give participants a sense of empowerment and of working
+				together. But as a UX designer, one needs to be aware that many participants will brainstorm ideas they already
+				had before they understood the user. When selecting which ideas go forward, it’s important to assess each one
+				against the user needs.
+			</aside>
+		</section>
+
+		<!-- 06 · CONCEPT -->
+		<section class="cs-section" id="concept">
+			<p class="cs-section__number">06 · Concept</p>
+			<h2 class="cs-section__title">A value-first onboarding, with an assistant always at hand</h2>
+			<p class="cs-narrow">
+				With the workshop input, and after many rounds of wireframing and stakeholder meetings, I designed a first concept
+				as a high-fidelity Figma prototype.
+			</p>
+
+			<div class="cs-feature cs-feature--reverse">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">One workflow, tailored per role</h3>
+					<p>
+						The Hub has several roles that use it very differently. Each role gets its own onboarding experience,
+						while the underlying workflow stays standardized.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+					<img src="../assets/img/symmedia/case-study/hub-home-role.png"
+						alt="Redesigned Hub home in a manufacturer’s theme, with quick actions, collaboration requests and news">
+					<figcaption>The redesigned home: quick actions and pending collaboration requests up front.</figcaption>
+				</figure>
+			</div>
+
+			<div class="cs-feature">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">An AI assistant from the first minute</h3>
+					<p>
+						The assistant accompanies users from the start. It answers general questions, points users to the next step,
+						and helps them through their first tasks in the Hub. It’s non-invasive, but always accessible, ready to help.
+					</p>
+					<p>
+						Use cases for the assistant kept growing as further research uncovered more user needs.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+					<img src="../assets/img/symmedia/case-study/ai-assistant.png"
+						alt="Symmedia AI assistant panel explaining two ways to create an asset">
+					<figcaption>The assistant explains how to add an asset, then finishes with a CTA button to create one.</figcaption>
+				</figure>
+			</div>
+
+			<div class="cs-feature cs-feature--reverse">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">Agentic AI for complex workflows</h3>
+					<p>
+						The assistant isn’t only there for onboarding: it’s part of the whole app. Depending on the user’s role and
+						workflow, it can act more or less agentically. In complex workflows like a service case resolution, it brings together
+						similar past cases and relevant documents and suggests the most likely fix, helping users make the best
+						decision.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+					<img src="../assets/img/symmedia/case-study/ai-agent-service-case.png"
+						alt="Service case in the Symmedia Hub with the AI assistant panel suggesting a likely fix, related service cases with similarity scores, and matching documents">
+					<figcaption>The assistant in a service case, shown in the Symmedia-branded version of the Hub.</figcaption>
+				</figure>
+			</div>
+
+			<div class="cs-feature">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">Going into detail is optional</h3>
+					<p>
+						The key onboarding topics are listed and always available, so users can explore them whenever they like, or
+						skip them. The list depends on the user’s role and follows their regular workflows. Symmedia’s existing
+						documentation gives the AI assistant enough context to support each topic. Users can start using the Hub right
+						away and add their company data step by step, as they see the value.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+					<img src="../assets/img/symmedia/case-study/onboarding-topics-drawer.png"
+						alt="“Explore the next steps with the Hub” drawer listing onboarding topics: add asset, customize the Hub, invite colleagues, collaborate">
+					<figcaption>The onboarding topics are set automatically from the user’s role; users with several roles see more topics.</figcaption>
+				</figure>
+			</div>
+
+			<div class="cs-feature cs-feature--reverse">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">Linking the Symmedia Hub and the branded tool</h3>
+					<p>
+						Operator company users sign in from the Hub’s product page. The page explains the value first, and login and
+						sign-up open in a non-blocking drawer. The page also links the Hub to the manufacturer-branded tool that
+						operators already know. It’s the first of many touchpoints: as they use the portal, users of a branded tool
+						keep meeting Symmedia, so over time they recognize and trust it as the platform behind their tool.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+					<img src="../assets/img/symmedia/case-study/ai-assistant-cobranded.png"
+						alt="Manufacturer-branded Hub with the AI assistant panel showing the symmedia Hub and My rConnect logos above the latest release notes">
+					<figcaption>Through subtle, persuasive cues, users of the white-label version of the Hub get to know Symmedia.</figcaption>
+				</figure>
+			</div>
+
+			<div class="cs-feature">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">A free trial at the moment of value</h3>
+					<p>
+						Operators can start a free trial at any time from the Hub’s top bar, or at key moments when a license
+						is needed. Setting up a subscription also makes the costs of each machine clear.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+					<img src="../assets/img/symmedia/case-study/free-trial.png"
+						alt="Manufacturer-branded Hub home with a “Try the Hub for free” button in the top bar and a dialog to unlock the Symmedia Hub with a subscription or a free trial">
+					<figcaption>The free trial is always one click away in the top bar, and the dialog shows what it unlocks.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<!-- 07 · NEXT STEPS -->
+		<section class="cs-section" id="next-steps">
+			<p class="cs-section__number">07 · Next steps</p>
+			<h2 class="cs-section__title">Post-release measurement</h2>
+			<p class="cs-narrow">
+				When I left Symmedia, the onboarding was in development. Before handing it over, I set up a UX testing strategy with QA experts and developers, built to fit the
+				existing QA framework, so the next iterations could build on user-driven data. Together, we decided which
+				questions metrics could answer and which needed qualitative research, weighed what user tests and
+				interviews could each tell us, and agreed which team would take care of each part. It has two parts:
+			</p>
+
+			<div class="cs-plan">
+				<div class="cs-plan__part">
+					<p class="cs-plan__number">Quantitative</p>
+					<h3 class="cs-plan__title">What happens, and how often</h3>
+					<p>
+						I chose a small set of UX metrics and discussed with the engineers how best to track them: with custom
+						events, or with the tools the team already used, such as Elasticsearch and Grafana. A few of the key ones
+						for onboarding:
+					</p>
+					<ul class="cs-list">
+						<li><strong>Task success rate:</strong> do operators complete each onboarding step?</li>
+						<li><strong>Time on task</strong> and <strong>error rate:</strong> where do they slow down or get stuck?</li>
+						<li><strong>Active users</strong> and <strong>feature usage:</strong> do they come back and use what they set up?</li>
+						<li><strong>Drop-off rate:</strong> where do they abandon the onboarding?</li>
+						<li><strong>Click-through rate:</strong> how effective are the calls to action?</li>
+					</ul>
+				</div>
+				<div class="cs-plan__part">
+					<p class="cs-plan__number">Qualitative</p>
+					<h3 class="cs-plan__title">Why it happens</h3>
+					<p>
+						Only limited testing had been done, for the AI assistant. My aim was to set up a strategy for testing
+						with future operator users: a moderated, think-aloud format the team can run with real operators on
+						their own cases.
+					</p>
+					<p>
+						I explained and documented for my colleagues how to run these tests, from the preparation to the
+						retrospective:
+					</p>
+					<ul class="cs-list">
+						<li><strong>Preparing the test:</strong> decide which users to test, set up the setting and the cases, prepare a test database with enough fictional data, and agree on roles.</li>
+						<li><strong>Before the test:</strong> how to introduce the test to the user, and which warm-up questions to ask.</li>
+						<li><strong>The test:</strong> how a usability test should actually be run.</li>
+						<li><strong>After the test:</strong> a short retrospective with the small team that ran the test.</li>
+					</ul>
+				</div>
+			</div>
+
+			<!-- Images hidden for now:
+			<figure class="cs-figure cs-figure--wide">
+				<img src="../assets/img/symmedia/case-study/ux-metrics-hub.png"
+					alt="Board: Understanding UX metrics in the Hub, with the chosen metrics circled, and notes on custom events">
+				<figcaption>Picking the metrics, and which questions need custom events.</figcaption>
+			</figure>
+			<figure class="cs-figure">
+				<img src="../assets/img/symmedia/case-study/user-test-format.png"
+					alt="User test board: intro, previous questions for all, experienced and new users, test guidelines, and conclusions">
+				<figcaption>The test format, from intro to joint reflection.</figcaption>
+			</figure>
+			-->
+
+		</section>
+
+		<!-- 08 · DELIVERY AND LEADERSHIP -->
+		<section class="cs-section" id="delivery">
+			<p class="cs-section__number">08 · Delivery and leadership</p>
+			<h2 class="cs-section__title">Keeping the direction during and after delivery</h2>
+			<div class="cs-columns">
+				<p class="cs-dropcap">
+					My role was both strategic and hands-on: I kept one coherent UX vision across discovery, concept and
+					engineering, and designed the detailed UI as a high-fidelity Figma prototype. Much of that UI came out of
+					the wider Symmedia Hub redesign, where I was also building the new design library.
+				</p>
+				<p>
+					Throughout, there was a constant back and forth with product management, company management and the
+					engineers: answering questions, reviewing the implementation, and weighing how new business requirements
+					could fit in and whether they were feasible, while always advocating for user-centered design.
+				</p>
+			</div>
+
+			<div class="cs-impact">
+				<p class="cs-impact__label">Beyond the product</p>
+				<p class="cs-impact__intro">Products are made by people, so my influence didn’t stop at the product. It reached the people around me, too.</p>
+				<ul class="cs-impact__list">
+					<li><strong>Better collaboration:</strong> workshops and reviews became safe spaces for constructive critique.</li>
+					<li><strong>User needs first:</strong> we left our egos behind and judged ideas by what users need.</li>
+					<li><strong>A clear direction:</strong> a shared strategy made prioritizing easier.</li>
+					<li><strong>Smoother handoff:</strong> with the frontend developers, we introduced AI-supported ways of working.</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 08 · TOOLS -->
+		<section class="cs-section cs-section--last" id="tools">
+			<p class="cs-section__number">Tools</p>
+			<ul class="cs-tags cs-tags--plain">
+				<li>Figma</li>
+				<li>FigJam</li>
+				<li>Miro</li>
+				<li>ChatGPT</li>
+				<li>Claude</li>
+				<li>Confluence</li>
+				<li>Jira</li>
+				<li>Adobe Creative Suite</li>
+			</ul>
+		</section>
+
+		<nav class="cs-end">
+			<a class="frame-button" href="../index.html">
+				<span>Back to portfolio</span>
+				<svg viewBox="0 0 164 31" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+					<path d="M.5 6.5V30.5H158" fill="none" stroke="currentColor" />
+					<rect x="6.5" y=".5" width="157" height="24" fill="white" stroke="currentColor" />
+					<path d="M6.5 .5.5 7M6.5 24.5.5 30.5M163.5 24.5 157.5 30.5" fill="none" stroke="currentColor" />
+				</svg>
+			</a>
+			<a class="transform-link" href="../UI-case-study/index.html">Next: UI case study</a>
+		</nav>
 	</main>
+
+	<footer class="footer">
+		<div class="footer__wrapper wrapper--large">
+			<p class="footer__copyright no-margin">&copy; 2026 Albert Mas</p>
+			<a class="footer__logo logo" href="../index.html">AM</a>
+			<span></span>
+		</div>
+	</footer>
+	<script src="../assets/js/case-study.js"></script>
 </body>
 </html>
