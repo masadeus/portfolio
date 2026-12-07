@@ -4,17 +4,27 @@
 	var links = Array.prototype.slice.call(document.querySelectorAll('a.cs-zoom'));
 	if (!links.length) return;
 
+	function t(key, fallback) { return window.i18n ? window.i18n.t(key) || fallback : fallback; }
+
 	var box = document.createElement('div');
 	box.className = 'cs-lightbox';
 	box.setAttribute('role', 'dialog');
 	box.setAttribute('aria-modal', 'true');
-	box.setAttribute('aria-label', 'Enlarged image');
 	box.innerHTML =
-		'<button class="cs-lightbox__close" type="button" aria-label="Close">&times;</button>' +
-		'<button class="cs-lightbox__nav cs-lightbox__nav--prev" type="button" aria-label="Previous image">&#8249;</button>' +
+		'<button class="cs-lightbox__close" type="button">&times;</button>' +
+		'<button class="cs-lightbox__nav cs-lightbox__nav--prev" type="button">&#8249;</button>' +
 		'<figure class="cs-lightbox__figure"><img class="cs-lightbox__img" alt=""><figcaption class="cs-lightbox__caption"></figcaption></figure>' +
-		'<button class="cs-lightbox__nav cs-lightbox__nav--next" type="button" aria-label="Next image">&#8250;</button>';
+		'<button class="cs-lightbox__nav cs-lightbox__nav--next" type="button">&#8250;</button>';
 	document.body.appendChild(box);
+
+	function labelBox() {
+		box.setAttribute('aria-label', t('enlargedImage', 'Enlarged image'));
+		box.querySelector('.cs-lightbox__close').setAttribute('aria-label', t('close', 'Close'));
+		box.querySelector('.cs-lightbox__nav--prev').setAttribute('aria-label', t('previousImage', 'Previous image'));
+		box.querySelector('.cs-lightbox__nav--next').setAttribute('aria-label', t('nextImage', 'Next image'));
+	}
+	labelBox();
+	document.addEventListener('languagechange', labelBox);
 
 	var img = box.querySelector('.cs-lightbox__img');
 	var caption = box.querySelector('.cs-lightbox__caption');

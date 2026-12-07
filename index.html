@@ -336,7 +336,9 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
 	<!-- jQuery local fallback -->
 	<script>window.jQuery || document.write( '<script src="assets/js/vendor/jquery-2.2.4.min.js"><\/script>' )</script>
+	<script src="assets/js/lang/de-home.js"></script>
 	<script src="assets/js/i18n.js"></script>
+	<script src="assets/js/topbar.js"></script>
 	<script src="assets/js/new-functions.js"></script>
 	<script>
 		// Always open the page at the top: no jumping to a project because of
@@ -365,18 +367,6 @@
 		document.addEventListener( 'languagechange', wrapLeadAroundCircle )
 		window.addEventListener( 'resize', wrapLeadAroundCircle )
 		window.addEventListener( 'load', wrapLeadAroundCircle )
-
-		// Top bar gets a background once the page scrolls
-		const topbar = document.querySelector( '.topbar' )
-		const updateTopbar = () => topbar.classList.toggle( 'topbar--scrolled', window.scrollY > 10 )
-		updateTopbar()
-		window.addEventListener( 'scroll', updateTopbar, { passive: true } )
-
-		// "Albert Mas" in the top bar scrolls back up without adding #top to the address
-		document.querySelector( '.topbar__name' ).addEventListener( 'click', event => {
-			event.preventDefault()
-			window.scrollTo( { top: 0, behavior: 'smooth' } )
-		} )
 
 		// "See my work" scrolls down without adding #work to the address
 		document.querySelector( '.home-hero__link' ).addEventListener( 'click', event => {
