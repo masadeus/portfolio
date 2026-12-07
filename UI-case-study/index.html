@@ -136,11 +136,10 @@
 			</div>
 
 			<aside class="cs-aside">
-				<strong>One deliberate loose end:</strong> I worked a lot with edge cases: corporate identity colours that are
-				prone to fail, either too bright, which struggles in the light theme, or too dark, which struggles in the dark
-				theme. The UI was designed to cope with them. In a few extreme cases, though, the UI can still be compromised.
-				Rather than lose the opportunity for customization, I preferred to let users choose colours at the extremes of
-				the spectrum and switch to whichever theme, light or dark, works better for their brand.
+				<strong>One deliberate loose end:</strong> I worked with edge cases: colours that are prone to fail, either too light,
+				which struggles in the light theme, or too dark, which struggles in the dark theme. The UI was designed to
+				cope with them. Nevertheless, in a very extreme case, users still have the option to switch to the light or
+				dark theme. I preferred to give them this choice rather than reduce the customization options.
 			</aside>
 		</section>
 
@@ -296,8 +295,8 @@
 
 		<!-- 03 · LAYER 3 · DESIGN LIBRARY -->
 		<section class="cs-section" id="top-layer">
-			<p class="cs-section__number">Token architecture · Semantic variables for light and dark themes</p>
-			<h2 class="cs-section__title">Layer 3 · Design library</h2>
+			<p class="cs-section__number">Token architecture · Semantic tokens for light and dark themes</p>
+			<h2 class="cs-section__title">Layer 3 · Design library tokens</h2>
 			<p class="cs-narrow">
 				The HUB design library imports the alias, neutral and navigation files and assigns values for the light and
 				dark themes. Because it builds on the alias variables, this matrix can stay simple.
