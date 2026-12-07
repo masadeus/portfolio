@@ -188,7 +188,7 @@
 		<!-- 03 · LAYER 1 · BASE -->
 		<section class="cs-section" id="base-layer">
 			<p class="cs-section__number">Token architecture · One file per brand</p>
-			<h2 class="cs-section__title">Base layer · Primitive</h2>
+			<h2 class="cs-section__title">Layer 1 · Base</h2>
 			<p class="cs-narrow">
 				Here, design and front-end work differently. The front-end has no fixed set of base colours: it generates the
 				gradation at runtime from whatever colour the customer picks. Figma can’t do that, so I built a base layer
@@ -268,7 +268,7 @@
 		<!-- 03 · LAYER 2 · ALIAS -->
 		<section class="cs-section" id="alias">
 			<p class="cs-section__number">Token architecture · The alias matrix</p>
-			<h2 class="cs-section__title">Middle layer · Alias</h2>
+			<h2 class="cs-section__title">Layer 2 · Alias</h2>
 			<p class="cs-narrow">
 				The heart of the system is the alias file, “HUB Design - Colours - Alias”. Its variable matrix assigns each
 				brand’s values to the same gradations, from 50 to 900 plus MAIN, so every brand becomes a mode of one
@@ -296,7 +296,7 @@
 		<!-- 03 · LAYER 3 · DESIGN LIBRARY -->
 		<section class="cs-section" id="top-layer">
 			<p class="cs-section__number">Token architecture · Semantic tokens for light and dark themes</p>
-			<h2 class="cs-section__title">Top layer · Semantic tokens in the design library</h2>
+			<h2 class="cs-section__title">Layer 3 · Design library tokens</h2>
 			<p class="cs-narrow">
 				The HUB design library imports the alias, neutral and navigation files and assigns values for the light and
 				dark themes. Because it builds on the alias variables, this matrix can stay simple.
@@ -308,25 +308,21 @@
 
 			<figure class="cs-figure cs-figure--wide">
 					<img src="../assets/img/symmedia/ui-case-study/top-layer-variables.jpg"
-						alt="Figma variables panel of the HUB design library: the Palette collection with 63 variables grouped into backgrounds, text, navigation, border and components, each with a light value from the primary or neutral gradation and a dark value from the neutral gradation">
+						alt="Figma variables panel of the HUB design library: background, neutral, header and error variables, each with a light value from the primary or neutral gradation and a dark value from the neutral gradation">
 				<figcaption>Semantic variables: in light, backgrounds use the primary gradation; in dark, they turn neutral.</figcaption>
 			</figure>
 
-			<div class="cs-feature">
-				<div class="cs-feature__copy">
-					<h3 class="cs-subtitle">From the library to the working file</h3>
-					<p>
-						Working files take their values from the design library, and can import base files when needed. It’s
-						faster to try changes in the working file, and update the design library only once the results are
-						final.
-					</p>
-				</div>
-				<figure class="cs-figure cs-feature__visual">
-					<video src="../assets/img/symmedia/ui-case-study/theme-switch-mobile.mp4" autoplay muted loop playsinline
-						aria-label="Screen recording in Figma: the mobile Hub home switches between brands (UMS, FEMO, Exnero) and between the light and dark themes"></video>
-					<figcaption>A working file: the mobile Hub home switching brands and themes.</figcaption>
-				</figure>
-			</div>
+			<h3 class="cs-subtitle">From the library to the working file</h3>
+			<p class="cs-narrow">
+				Working files take their values from the design library, and can import base files when needed. It’s
+				faster to try changes in the working file, and update the design library only once the results are
+				final.
+			</p>
+			<figure class="cs-figure cs-figure--wide">
+				<video src="../assets/img/symmedia/ui-case-study/brand-theme-switch.mp4" autoplay muted loop playsinline
+					aria-label="Screen recording in Figma: in a working file, the variable modes in the right panel switch the mobile Hub home between brands and between the light and dark themes"></video>
+				<figcaption>A working file: the mobile Hub home switching brands and themes.</figcaption>
+			</figure>
 		</section>
 
 		<!-- 04 · DESIGN DECISIONS: hidden for now (mostly covered by 02 · The quick fixes)
