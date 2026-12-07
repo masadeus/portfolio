@@ -12,201 +12,121 @@ section,
 summary
 	//overflow-x: clip
 
-/************************* Introduction *************************/
+/************************* Hero / About me *************************/
+// Same language as the case-study header (.cs-hero): eyebrow, big title,
+// bold lead, facts row, pastel circle. The portrait sits on the bottom line.
 
-.introduction
+.home-hero
 	position: relative
-	display: flex
-	width: 100%
-	height: 100vh
-	align-items: center
-	justify-content: center
+	overflow: hidden
+	background: linear-gradient(180deg, $bg-secondary 0%, #eef8f8 100%)
+	border-bottom: 1px solid #333
 
-	&::before
-		content: "AM"
-		position: absolute
-		top: 50%
-		left: 50%
-		transform: translate(-50%, -50%)
-		font-size: 40vw
+	&__inner
+		display: grid
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr)
+		align-items: end
+		gap: 40px
+		min-height: 100vh
+		max-height: 900px
+
+	&__copy
+		position: relative
+		z-index: 2
+		align-self: center
+		padding: 80px 0
+
+		.cs-eyebrow
+			margin-top: 0
+
+	&__title
+		margin: 0 0 24px
+		color: $c-primary
+		font-size: 84px
 		font-weight: 800
-		opacity: .05
+		line-height: 1.22
+		letter-spacing: -2px
 
-	&__content
-		color: $c-secondary
+	&__lead
+		max-width: 520px
+		margin-bottom: 44px
+		color: $c-primary
+		font-size: 19px
+		font-weight: 700
+		line-height: 1.6
+
+	// Invisible float shaped like the circle (set by script in index.html)
+	&__wrap
+		float: right
+
+	&__link
+		display: inline-block
+		color: $c-primary
 		font-size: 16px
-		font-weight: 800
-
-		&-el
-			display: block
-
-			&--name
-				opacity: 1
-				color: #bbb
-
-			&--description
-				transform: matrix( 1.01107311016097,0,0,1.01107311016097,0,0)
-				color: $white
-				font-size: 16vw
-				text-align: center
-				text-transform: uppercase
-				text-shadow: 10px 18px 35px rgba(88,88,88,.23)
-
-			&--job
-				text-align: right
-				opacity: 1
-				padding-right: 24px
-				color: #bbb
-
-			@media (max-width: 767px)
-				&--name
-					padding-left: 0px
-					font-weight: 700
-				&--description
-					font-size: 30vw
-				&--job
-					padding-right: 0px
-					font-weight: 700
-
-	&__arrow
-		position: absolute
-		bottom: 10%
-		left: 50%
-		transform: translate(-12px, 0px)
-		width: 24px
-		fill: $c-highlight
-		animation: scrollDown 1.6s infinite
-
-	@media (min-width: 1440px)
-
-		&::before
-			font-size: 50vw
-
-		&__content
-
-			&-el
-
-				&--description
-					font-size: 340px
-
-	@media (max-height: 540px)
-
-		&__arrow
-			animation: none
-
-/************************* About *************************/
-
-.about
-	position: relative
-	width: 100%
-	background-color: $bg-secondary
-
-	&__wrapper
-		display: flex
-		align-items: center
-		justify-content: flex-end
-		height: 700px
-
-		&::before
-			content: ""
-			position: absolute
-			top: 45px
-			left: 0
-			right: 120px
-			bottom: 45px
-			border: 10px solid $c-highlight
 
 	&__visual
-		position: absolute
-		left: -100px
-		bottom: 0
-		z-index: 2
-		max-width: 80%
-
-	&__content
 		position: relative
-		z-index: 1
+		align-self: end
+		margin: 0
 
-		.small-copy
-			text-align: left
-
-		&-signature
-			position: absolute
-			bottom: -175px
-			left: 0
-			font-size: 30px
-			font-family: 'Allura', cursive
-	.circle
-			height: 100%
-			width: 70%
-			top: 150px
+		img
+			position: relative
 			z-index: 1
-			right: 605px
-			background-image: linear-gradient(to right, #d3fbfc, #dbe7fb)
+			display: block
+			width: 160%
+			max-width: none
+			margin-left: -32%
+
+	// Centered on the head in the portrait (head ≈ 56% across the visual)
+	&__circle
+		position: absolute
+		top: 42%
+		left: 64%
+		width: 1040px
+		height: 1040px
+		transform: translate(-50%, -50%)
+		border-radius: 50%
+		background-image: linear-gradient(to right, #fbdbea, #dbe7fb)
+		opacity: .8
+
+	@media (max-width: 1199px)
+		&__title
+			font-size: 64px
 
 	@media (max-width: 991px)
+		&__inner
+			grid-template-columns: 1fr
+			gap: 0
+			min-height: 0
+			max-height: none
 
-		padding: 60px 0
+		&__copy
+			padding: 60px 0 20px
 
-		&__wrapper
-			align-items: flex-start
-			justify-content: center
-
-			&::before
-				right: 0
-				bottom: 0
+		&__title
+			font-size: 64px
 
 		&__visual
-			bottom: -90px
-			left: 50%
-			transform: translateX(-50%)
+			max-width: 620px
+			margin: 0 auto
 
-		&__content
-			text-align: center
-			.small-copy
-				text-align: center
+			img
+				width: 120%
+				margin-left: -10%
 
-			&-blurb
-				padding: 0 15px
-
-				h2
-					font-size: 48px
-
-				p
-					margin-bottom: 10px
-
-			&-signature
-				position: static
-				font-size: 24px
+		&__circle
+			top: 45%
+			width: 125%
+			height: auto
+			aspect-ratio: 1
 
 	@media (max-width: 767px)
+		&__title
+			font-size: 46px
 
-		height: 540px
+		&__lead
+			font-size: 17px
 
-		&__visual
-			width: 335px
-			bottom: 23px
-
-		&__content
-
-			&-blurb
-
-				h2
-					font-size: 32px
-
-	@media (max-width: 411px)
-		&__wrapper
-			height: 510px
-		.about__content-blurb
-			max-width: 75%
-			padding: 0 5px
-			margin: auto
-			.blurb__copy
-				text-align: center
-				padding: 0 20px
-		&__visual
-			width: 250px
-			bottom: -30px
 
 /************************* Web Design *************************/
 
@@ -623,11 +543,24 @@ summary
 /************************* Symmedia *************************/
 
 .web-design.sojournal.symmedia
-	.circle
-		top: 100px
-		width: 1500px
-		height: 1500px
-		background-image: linear-gradient(to right, #acf2fc, #f5d3d8, #d3f5e8, #acf2fc)
+	// Centered behind the phones; lilac to mint, same pastel lightness as the other circles
+	.web-design__visual .circle
+		top: 315px
+		left: 900px
+		right: auto
+		width: 820px
+		height: 820px
+		background-image: linear-gradient(to right, #e6dcfb, #d6ecf7, #d3f5e8)
+		opacity: .7
+		transform: translate(-50%, -50%)
+		z-index: 1
+
+	@media (max-width: 767px)
+		.web-design__visual .circle
+			top: -137px
+			left: 350px
+			width: 460px
+			height: 460px
 
 /************************* Sojournal *************************/
 
