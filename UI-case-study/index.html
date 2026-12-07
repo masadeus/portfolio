@@ -3,13 +3,396 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Design System Variable Architecture | Albert Mas</title>
+	<title>The Symmedia Hub Colour Space | UI Case Study | Albert Mas</title>
+	<meta name="description" content="UI case study by Albert Mas: a three-layer design token architecture that keeps the Symmedia Hub usable with any brand colour, in light and dark themes.">
 	<link rel="stylesheet" href="../assets/css/main.css">
 </head>
-<body>
-	<main class="wrapper--small">
-		<a class="transform-link" href="../index.html">Back to main page</a>
-		<h3 class="title">Design System Variable Architecture</h3>
+<body class="case-study">
+
+	<header class="cs-hero">
+		<div class="wrapper--small">
+			<a class="transform-link" href="../index.html">Back to portfolio</a>
+			<p class="cs-eyebrow">UI case study</p>
+			<h1 class="cs-hero__title">The Symmedia Hub<br>colour space</h1>
+			<p class="cs-hero__lead">
+				Building a colour system for a customizable white-label platform (the Symmedia Hub). It didn’t only have
+				to work for every primary colour a customer could select, but also in light and dark themes.
+			</p>
+
+			<dl class="cs-facts">
+				<div class="cs-facts__item">
+					<dt>My role</dt>
+					<!-- TODO: confirm role and ownership -->
+					<dd>Lead Product Designer</dd>
+				</div>
+				<div class="cs-facts__item">
+					<dt>Scope</dt>
+					<dd>Colour system for customizable themes and light and dark themes; design token architecture for Figma and the front-end</dd>
+				</div>
+				<div class="cs-facts__item">
+					<dt>Context</dt>
+					<dd>Part of the Symmedia Hub Design System 2026, built alongside the Hub redesign</dd>
+				</div>
+				<!-- TODO: timeline (base files last updated Nov 2025) and who you worked with (front-end?) -->
+			</dl>
+
+			<!-- "In short" hidden for now (redundant with the intro and overview):
+			<div class="cs-summary">
+				<p class="cs-summary__label">In short</p>
+				<ul class="cs-summary__list">
+					<li><strong>The problem:</strong> customers choose the Hub’s main colour, so the UI has to work for any colour, in two themes, and designers were drowning in hundreds of imported colours.</li>
+					<li><strong>What I did:</strong> I organised the colour variables into three Figma layers (base colours, an alias matrix and semantic theme tokens) and tested them against real and fictional brands chosen as edge cases.</li>
+					<li><strong>Where it ended up:</strong> designers can switch a whole prototype to another brand or theme in one click, and the Hub stays readable even when a customer picks a difficult colour.</li>
+				</ul>
+			</div>
+			-->
+		</div>
+		<div class="cs-hero__circle" aria-hidden="true"></div>
+	</header>
+
+	<main class="cs-body wrapper--small">
+
+		<blockquote class="cs-brief">
+			<span class="cs-brief__label">The brief</span>
+			The Symmedia Hub needs to communicate each customer’s brand. Therefore, it needs to be colour-proof.
+		</blockquote>
+
+		<div class="cs-columns cs-intro">
+			<p class="cs-dropcap">
+				The Symmedia Hub is a customizable platform: machine manufacturers offer it to their customers under their
+				own brand, and they choose its main&nbsp;colour.
+			</p>
+			<p>
+				This makes the colour system extremely complicated, because the UI has to work for whatever colour the
+				customer decides&nbsp;on.
+			</p>
+		</div>
+
+		<!-- HERO VISUAL: the Hub in several brands and themes -->
+		<figure class="cs-figure cs-figure--wide cs-figure--bare cs-figure--bleed">
+				<img src="../assets/img/symmedia/ui-case-study/hub-color-variations.webp"
+					alt="The Symmedia Hub home in different brand colours: desktop screens for Vandervort and FEMO, and mobile screens for Innovate, FEMO and Vandervort in the light and dark themes">
+			<figcaption>Once a customer sets their primary colour, their brand colour, the whole UI changes with it.</figcaption>
+		</figure>
+
+		<!-- 01 · CHALLENGES -->
+		<section class="cs-section" id="challenges">
+			<p class="cs-section__number">01 · The challenges</p>
+			<h2 class="cs-section__title">Designing a product<br>we don’t fully control</h2>
+
+			<div class="cs-cards cs-cards--four">
+				<article class="cs-card">
+					<h3 class="cs-card__title">Any primary colour</h3>
+					<p>Whatever colour the customer picks,<br>the UI has to work with it.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">Light and dark themes</h3>
+					<p>Every colour has to hold up in both themes, not just one.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">Accessibility</h3>
+					<p>There always has to be enough contrast between a text, an icon or a border and its background, so that it stays readable or identifiable.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">Brand identity, minimal customization</h3>
+					<p>With just one colour to set, the Hub still has to communicate the customer’s brand identity.</p>
+				</article>
+			</div>
+		</section>
+
+		<!-- 02 · THE QUICK FIXES -->
+		<section class="cs-section" id="quick-fixes">
+			<p class="cs-section__number">02 · First steps</p>
+			<h2 class="cs-section__title">Quick fixes, big impact</h2>
+			<div class="cs-cards">
+				<article class="cs-card">
+					<h3 class="cs-card__title">Lighter shades for big areas</h3>
+					<p>
+						For every colour picked, the front-end generates a Material Design gradation: 50, 100, 150… up to 850,
+						900, 950. The lighter shades fill backgrounds and other large areas, bringing the corporate identity to the
+						fore without giving the bigger parts of the UI too much weight. The main colour is kept for a few
+						smaller elements.
+					</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">A simpler dark theme</h3>
+					<p>
+						Tinted backgrounds work in the light theme, but not alwaysin the dark one. There, most backgrounds switch to
+						neutral values that don’t depend on the main colour, to keep complexity down.
+					</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">A contrast safety net</h3>
+					<p>When the app detects that there isn’t enough contrast between a text and its background, it automatically switches the text to the opposite theme’s colour.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">Neutral text tones</h3>
+					<p>Some text used to be coloured. Now all text uses neutral tones: dark ones in the light theme, light ones in the dark theme, so it contrasts whatever the primary colour. Alerts and status messages use semantic colours.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">Colour-independent navigation</h3>
+					<p>Most navigation elements, as well as links and most buttons, use their own colours, for the sake of simplicity and to avoid contrast problems.</p>
+				</article>
+			</div>
+
+			<aside class="cs-aside">
+				<strong>One deliberate loose end:</strong> I worked a lot with edge cases: corporate identity colours that are
+				prone to fail, either too bright, which struggles in the light theme, or too dark, which struggles in the dark
+				theme. The UI was designed to cope with them. In a few extreme cases, though, the UI can still be compromised.
+				Rather than lose the opportunity for customization, I preferred to let users choose colours at the extremes of
+				the spectrum and switch to whichever theme, light or dark, works better for their brand.
+			</aside>
+		</section>
+
+		<!-- 03 · DESIGN TOKEN ARCHITECTURE -->
+		<section class="cs-section" id="approach">
+			<p class="cs-section__number">03 · Design token architecture</p>
+			<h2 class="cs-section__title">Three layers of variables,<br>inspired by Material Design</h2>
+			<p class="cs-narrow">
+				I built a new design token architecture for two main reasons. The first was to make my own work as a designer
+				easier: with one click, I could switch not only between the light and dark themes, but also the corporate
+				identity colour, and with it the gradations of the whole UI.
+			</p>
+			<p class="cs-narrow">
+				The second was to unify the design tokens with the front-end colour variables. I based the naming on the
+				Material UI conventions: shades from 50 to 900, a <code>main</code> colour, light and dark modes. The front-end
+				developers then adopted my naming for their colour variables, so that what a designer picks is exactly what a
+				developer reads in the code. I designed it myself and reviewed it regularly with the front-end developers, to
+				make sure it worked for them in practice.
+			</p>
+			<p class="cs-narrow">
+				The colour variables are organised into three layers, each importing the one below it.
+			</p>
+
+			<div class="cs-cards">
+				<article class="cs-card">
+					<h3 class="cs-card__title">1 · Base layer</h3>
+					<p>Eight files with the raw colour values: one per company colour, plus neutrals and navigation colours.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">2 · Middle layer</h3>
+					<p>The alias file: one matrix where every brand’s values are assigned to the same colour gradations.</p>
+				</article>
+				<article class="cs-card">
+					<h3 class="cs-card__title">3 · Top layer</h3>
+					<p>The HUB design library: semantic variables with values for the light and dark themes, ready to use.</p>
+				</article>
+			</div>
+
+			<figure class="cs-figure cs-figure--wide">
+					<img src="../assets/img/symmedia/ui-case-study/architecture-overview.jpg"
+						alt="Diagram of the colour system: the base layer's eight colour files export 72 colour values to the alias file, which exports 62 colours (14 neutral, 48 navigation) to the HUB design library, whose semantic variables feed the working file">
+				<figcaption>The colour system, from the base colour files to the working file.</figcaption>
+			</figure>
+		</section>
+
+		<!-- 03 · LAYER 1 · BASE -->
+		<section class="cs-section" id="base-layer">
+			<p class="cs-section__number">Token architecture · Layer 1 · Base</p>
+			<h2 class="cs-section__title">One file per brand, each one an edge case</h2>
+			<p class="cs-narrow">
+				Here, design and front-end work differently. The front-end has no fixed set of base colours: it generates the
+				gradation at runtime from whatever colour the customer picks. Figma can’t do that, so I built a base layer
+				wide enough to stand in for it: six companies, edge cases included, so any screen can switch brand at a click.
+			</p>
+			<div class="cs-feature">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">Each file documents its brand</h3>
+					<p>
+						Every base file describes the company, its corporate identity colour, how that colour behaves in the light
+						and dark themes, and the accessibility points to watch, next to the gradient the Hub’s front-end
+						generates from it.
+					</p>
+					<p>
+						The colour gradations in each file were taken exactly from the front-end’s output, to avoid even slight
+						differences between design and implementation.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+						<img src="../assets/img/symmedia/ui-case-study/base-file-vandervort.jpg"
+							alt="Vandervort base file: logo on light and dark backgrounds, description, corporate identity colour, light and dark theme notes, accessibility considerations and the colour gradient generated by the Hub front-end">
+					<figcaption>The Vandervort base file, an edge case for the dark theme.</figcaption>
+				</figure>
+			</div>
+
+			<p class="cs-narrow">
+				The base layer has eight files: four for fictional companies, two for real ones, one for the neutral
+				gradation and one for the navigation colours (error, warning, info, success and their gradations). Each
+				company was chosen to test something specific.
+			</p>
+
+			<div class="cs-cards cs-cards--files">
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-vandervort.jpg" alt="Vandervort base file">
+					<h3 class="cs-card__title">Vandervort</h3>
+					<p>Fictional service provider. For complex power-user components like the utility bar. Edge case for the dark theme.</p>
+				</article>
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-femo.jpg" alt="FEMO base file">
+					<h3 class="cs-card__title">FEMO</h3>
+					<p>Fictional operator company. For simple operator-side components like card views, and for mobile.</p>
+				</article>
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-symmedia.jpg" alt="Symmedia base file">
+					<h3 class="cs-card__title">Symmedia</h3>
+					<p>The Hub’s creator. Its colour is the fallback when none is chosen. Edge case for the light theme.</p>
+				</article>
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-ums.jpg" alt="United Machining Solutions (UMS) base file">
+					<h3 class="cs-card__title">UMS</h3>
+					<p>United Machining Solutions, the main Hub user. For complex components. Edge case for the dark theme.</p>
+				</article>
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-exnero.jpg" alt="Exnero base file">
+					<h3 class="cs-card__title">Exnero</h3>
+					<p>Fictional operator company. Edge case for clashes with the error colour, and for the light theme.</p>
+				</article>
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-innovate.jpg" alt="Innovate base file">
+					<h3 class="cs-card__title">Innovate</h3>
+					<p>Fictional service provider. Edge case for clashes with the success colour, and for the light theme.</p>
+				</article>
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-neutral.jpg" alt="Neutral gradation file, from Neutral 50 to Black">
+					<h3 class="cs-card__title">Neutral gradation</h3>
+					<p>Kept in its own file, so it’s easy to import and work with elsewhere.</p>
+				</article>
+				<article class="cs-card cs-card--file">
+					<img class="cs-card__img" src="../assets/img/symmedia/ui-case-study/base-navigation.jpg" alt="Navigation colours file, here the red (error) gradation">
+					<h3 class="cs-card__title">Navigation colours</h3>
+					<p>Error, warning, info and success, with their gradations, also in their own file.</p>
+				</article>
+			</div>
+
+		</section>
+
+		<!-- 03 · LAYER 2 · ALIAS -->
+		<section class="cs-section" id="alias">
+			<p class="cs-section__number">Token architecture · Layer 2 · Alias</p>
+			<h2 class="cs-section__title">The alias matrix</h2>
+			<p class="cs-narrow">
+				The heart of the system is the alias file, “HUB Design - Colours - Alias”. Its variable matrix assigns each
+				brand’s values to the same gradations, from 50 to 900 plus MAIN, so every brand becomes a mode of one
+				primary colour.
+			</p>
+
+			<figure class="cs-figure cs-figure--wide">
+					<img src="../assets/img/symmedia/ui-case-study/alias-matrix.png"
+						alt="Figma variable matrix: primary gradations MAIN and 50 to 900 as rows, and Vandervort, FEMO, Symmedia, UMS, Exnero and Innovate as columns">
+				<figcaption>The variable matrix: one primary colour, six brands.</figcaption>
+			</figure>
+
+			<h3 class="cs-subtitle">Changing customer in one click</h3>
+			<p class="cs-narrow">
+				Now a designer can assign a new theme to any component in one click, instead of recolouring it every time.
+				It also makes checking edge cases in new designs very fast.
+			</p>
+			<figure class="cs-figure cs-figure--wide">
+				<video src="../assets/img/symmedia/ui-case-study/brand-switch.mp4" autoplay muted loop playsinline
+					aria-label="Screen recording in Figma: the Hub landing page switches from Vandervort to FEMO, Symmedia, UMS, Exnero and Innovate as the Company Colors mode is changed in the Appearance menu"></video>
+				<figcaption>Switching the colour scheme is now a matter of seconds.</figcaption>
+			</figure>
+		</section>
+
+		<!-- 03 · LAYER 3 · DESIGN LIBRARY -->
+		<section class="cs-section" id="top-layer">
+			<p class="cs-section__number">Token architecture · Layer 3 · Design library</p>
+			<h2 class="cs-section__title">Semantic variables for light and dark</h2>
+			<p class="cs-narrow">
+				The HUB design library imports the alias, neutral and navigation files and assigns values for the light and
+				dark themes. Because it builds on the alias variables, this matrix can stay simple.
+			</p>
+			<p class="cs-narrow">
+				In the dark theme, most primary colours turn into neutrals. That way, whatever colour a customer chooses,
+				it still works in the dark theme.
+			</p>
+
+			<figure class="cs-figure cs-figure--wide">
+					<img src="../assets/img/symmedia/ui-case-study/top-layer-variables.jpg"
+						alt="Figma variables panel of the HUB design library: background, neutral, header and error variables, each with a light value from the primary or neutral gradation and a dark value from the neutral gradation">
+				<figcaption>Semantic variables: in light, backgrounds use the primary gradation; in dark, they turn neutral.</figcaption>
+			</figure>
+
+			<div class="cs-feature">
+				<div class="cs-feature__copy">
+					<h3 class="cs-subtitle">From the library to the working file</h3>
+					<p>
+						Working files take their values from the design library, and can import base files when needed. It’s
+						faster to try changes in the working file, and update the design library only once the results are
+						final.
+					</p>
+				</div>
+				<figure class="cs-figure cs-feature__visual">
+						<img src="../assets/img/symmedia/ui-case-study/working-file-vandervort.jpg"
+							alt="Hub home screen in the Vandervort theme, with navigation, AI quick actions, collaboration and asset proposals, and news and releases">
+					<figcaption>A working file: the Hub home in the Vandervort theme.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<!-- 04 · DESIGN DECISIONS: hidden for now (mostly covered by 02 · The quick fixes)
+		<section class="cs-section" id="decisions">
+			<p class="cs-section__number">04 · Design decisions</p>
+			<h2 class="cs-section__title">Robust with difficult colours</h2>
+			<p class="cs-narrow">
+				The Hub still works when a customer picks a difficult primary colour, one with low contrast on light or dark
+				backgrounds. Three things make that possible:
+			</p>
+
+			<ol class="cs-needs">
+				<li>
+					<h4>The colour gradation</h4>
+					<p>Lighter shades are used for backgrounds.</p>
+				</li>
+				<li>
+					<h4>A simpler dark theme</h4>
+					<p>Primary shades 50, 100 and 150 turn into neutrals, which avoids contrast problems.</p>
+				</li>
+				<li>
+					<h4>Automatic text colour</h4>
+					<p>The front-end switches text to dark or light depending on the background and the resulting contrast.</p>
+				</li>
+			</ol>
+
+			<aside class="cs-aside">
+				<strong>A deliberate loose end:</strong> some elements that use primary-MAIN can still lack contrast. We
+				could have used primary-500 there instead, but that would have taken control away from the customer, who
+				can always pick another tone or make the other theme the default. And since primary-MAIN isn’t the primary
+				colour, forcing it could have created its own conflicts.
+			</aside>
+		</section>
+		-->
+
+		<!-- TOOLS -->
+		<section class="cs-section cs-section--last" id="tools">
+			<p class="cs-section__number">Tools</p>
+			<ul class="cs-tags cs-tags--plain">
+				<li>Figma</li>
+				<li>Figma design tokens</li>
+				<li>Confluence</li>
+			</ul>
+		</section>
+
+		<nav class="cs-end">
+			<a class="frame-button" href="../index.html">
+				<span>Back to portfolio</span>
+				<svg viewBox="0 0 164 31" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+					<path d="M.5 6.5V30.5H158" fill="none" stroke="currentColor" />
+					<rect x="6.5" y=".5" width="157" height="24" fill="white" stroke="currentColor" />
+					<path d="M6.5 .5.5 7M6.5 24.5.5 30.5M163.5 24.5 157.5 30.5" fill="none" stroke="currentColor" />
+				</svg>
+			</a>
+			<a class="transform-link" href="../UX-case-study/index.html">Next: UX case study</a>
+		</nav>
 	</main>
+
+	<footer class="footer">
+		<div class="footer__wrapper wrapper--large">
+			<p class="footer__copyright no-margin">&copy; 2026 Albert Mas</p>
+			<a class="footer__logo logo" href="../index.html">AM</a>
+			<span></span>
+		</div>
+	</footer>
+	<script src="../assets/js/case-study.js"></script>
 </body>
 </html>
