@@ -196,6 +196,11 @@
 			width: 26px
 			height: 26px
 
+		// LinkedIn: a plain black-and-white "in", quieter than the blue logo
+		.topbar__in
+			width: 22px
+			height: 22px
+
 		&:hover
 			color: $c-highlight
 			transform: translateY(-2px)
@@ -259,6 +264,24 @@
 		&__lang,
 		&__icon
 			flex-shrink: 0
+			width: 24px
+			height: 24px
+
+			svg
+				width: 20px
+				height: 20px
+
+			.topbar__in
+				width: 19px
+				height: 19px
+
+		// Smaller EN / DE, and the same space between the menu and EN / DE as between the other items
+		&__lang-btn
+			font-size: 12px
+			letter-spacing: .5px
+
+		&__nav
+			padding-right: 14px
 
 		// Not enough room: only the Case studies menu stays
 		&__nav > a.topbar__link

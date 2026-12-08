@@ -466,6 +466,26 @@ summary
 		.project.shown img
 			transform: translateX(-22%)
 
+		// the case-study buttons on the right (on narrow phones they stack)
+		.project .button-container
+			justify-content: flex-end
+
+	// Narrow phones: the text is taller, so the detail picture starts lower (never under the buttons)
+	@media (max-width: 411px)
+		.project.shown img
+			top: max(100px, calc(115px + (375px - 100vw) * 1.8))
+
+	// Phones on their side: a smaller picture above the text, the circle around the picture
+	@media (max-width: 767px) and (orientation: landscape)
+		.web-design__visual
+			--w: min(440px, 66vw)
+
+		.web-design__visual .circle
+			top: -137px
+			left: 350px
+			width: calc(1.25 * var(--w))
+			height: calc(1.25 * var(--w))
+
 		.web-design__visual img
 			margin: calc(42px + (482px - var(--w)) * .276) 0 0 0
 
