@@ -106,19 +106,34 @@
 		glide( target )
 	}, { passive: true } )
 
-	// Stop the browser's own momentum (it would carry the page past the stop), then glide there
+	// Glide there straight away: our own quick animation (about a third of a second, fast at the start,
+	// gentle at the end). While it runs, the page is locked so the browser's own momentum
+	// can't carry it past the stop.
+	let gliding = 0
 	const glide = target => {
 		const root = document.documentElement
-		const body = document.body
+		const from = window.scrollY
+		const distance = target - from
+		const duration = Math.min( 420, 260 + Math.abs( distance ) * .12 )
+		const run = ++gliding
+		const start = performance.now()
 		root.style.overflow = 'hidden'
-		body.style.overflow = 'hidden'
-		window.scrollTo( { top: window.scrollY, behavior: 'instant' } )
-		setTimeout( () => {
-			root.style.overflow = ''
-			body.style.overflow = ''
-			window.scrollTo( { top: target, behavior: 'smooth' } )
-		}, 40 )
+		const step = now => {
+			if ( run !== gliding ) return
+			const t = Math.min( 1, ( now - start ) / duration )
+			const eased = 1 - Math.pow( 1 - t, 3 )
+			window.scrollTo( { top: from + distance * eased, behavior: 'instant' } )
+			if ( t < 1 ) requestAnimationFrame( step )
+			else root.style.overflow = ''
+		}
+		requestAnimationFrame( step )
 	}
+	// a new touch stops a glide that is still running
+	window.addEventListener( 'touchstart', () => {
+		if ( !gliding ) return
+		gliding++
+		document.documentElement.style.overflow = ''
+	}, { passive: true } )
 
 	let queued = false
 	const update = () => {

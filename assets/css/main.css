@@ -2634,6 +2634,9 @@ input[type=button]:focus {
   .web-design.sojournal.symmedia .project.shown {
     margin-bottom: -100px;
   }
+  .web-design.sojournal.symmedia .project.shown img {
+    transform: translateX(-22%);
+  }
   .web-design.sojournal.symmedia .web-design__visual img {
     margin: calc(42px + (482px - var(--w)) * .276) 0 0 0;
   }
@@ -3021,6 +3024,39 @@ body .contact__lead {
   }
 }
 @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .home-hero__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .home-hero__copy {
+    margin: auto 0;
+    padding: 96px 0 24px;
+  }
+
+  .home-hero__title,
+.home-hero__title:lang(de) {
+    width: auto;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .home-hero__lead {
+    max-width: 600px;
+    margin-bottom: 28px;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .home-hero__visual {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
   .web-design {
     padding-top: 160px;
   }
@@ -3035,21 +3071,69 @@ body .contact__lead {
   }
 
   .web-design.symmedia {
-    min-height: calc(360px + 34.5vw);
+    min-height: calc(300px + 50vw);
   }
 
-  .web-design.sojournal.symmedia .web-design__visual {
-    --w: 60vw;
+  .web-design.automatli {
+    min-height: 800px;
   }
-  .web-design.sojournal.symmedia .web-design__visual img {
-    margin-top: calc(70px - .276 * var(--w));
-    margin-left: calc(1360px + 1vw - 1.5 * var(--w));
+
+  .web-design.sojournal:not(.symmedia) {
+    min-height: 760px;
   }
-  .web-design.sojournal.symmedia .web-design__visual .circle {
-    top: 130px;
-    left: calc(1240px + 1vw - .5 * var(--w));
-    width: calc(1.15 * var(--w));
-    height: calc(1.15 * var(--w));
+
+  .web-design.abk {
+    min-height: 900px;
+  }
+
+  .web-design.sojournal.symmedia > .web-design__wrapper {
+    top: 110px;
+    right: 0;
+    left: 0;
+    width: 100%;
+    transform: none;
+    text-align: center;
+  }
+  .web-design.sojournal.symmedia > .web-design__wrapper .web-design__content {
+    margin: 0 auto;
+  }
+  .web-design.sojournal.symmedia > .web-design__visual {
+    top: 0;
+    right: auto;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none !important;
+  }
+  .web-design.sojournal.symmedia > .web-design__visual.move-out-side {
+    left: -200vw;
+  }
+  .web-design.sojournal.symmedia > .web-design__visual img {
+    position: absolute;
+    top: 310px;
+    left: 50%;
+    width: 90vw;
+    max-width: none;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  .web-design.sojournal.symmedia > .web-design__visual .circle {
+    top: calc(240px + 22vw);
+    left: 50%;
+    width: 92vw;
+    height: 92vw;
+    transform: translate(-50%, -50%);
+  }
+  .web-design.sojournal.symmedia .project img {
+    top: 430px;
+    left: calc(50% - 120px);
+  }
+  .web-design.sojournal.symmedia .project.shown {
+    max-height: 1230px;
+  }
+
+  .web-design.sojournal:not(.symmedia) .project.shown {
+    max-height: 960px;
   }
 
   .web-design.right .project .project-copy-container {
@@ -3057,12 +3141,36 @@ body .contact__lead {
     right: 40px;
     left: 40px;
     width: auto;
-    flex-direction: row;
-    gap: 2rem;
+    max-width: 640px;
+    flex-direction: column;
+    gap: 0;
   }
 
   .web-design.right .project .project-copy-container .project-copy {
-    width: 50%;
+    width: 100%;
+    padding-right: 0;
     border-right: 0;
+  }
+}
+@media (min-width: 992px) and (max-width: 1400px) and (orientation: landscape) and (pointer: coarse) {
+  .home-hero__title,
+.home-hero__title:lang(de) {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .home-hero__lead {
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .web-design.sojournal.symmedia .web-design__visual {
+    --w: calc(68vw - 130px);
+  }
+  .web-design.sojournal.symmedia .web-design__visual .circle {
+    width: calc(1.129 * var(--w));
+    height: calc(1.129 * var(--w));
   }
 }

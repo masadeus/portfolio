@@ -1,9 +1,39 @@
-// Tablets held upright (iPad mini to iPad Pro in portrait): the desktop layout, but tighter.
+// Tablets held upright (iPad mini to iPad Pro in portrait), and tablets on their side.
 // Desktop and phones are not affected.
 
 @media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait)
 
-	// Less empty space above and below each project
+	// First view: one screen, a smaller and lighter title, the whole portrait at the bottom
+	.home-hero__inner
+		display: flex
+		flex-direction: column
+		min-height: 100vh
+		min-height: 100svh
+
+	.home-hero__copy
+		margin: auto 0
+		padding: 96px 0 24px
+
+	.home-hero__title,
+	.home-hero__title:lang(de)
+		width: auto
+		font-size: 50px
+		font-weight: 700
+		line-height: 1.2
+		letter-spacing: -1px
+
+	.home-hero__lead
+		max-width: 600px
+		margin-bottom: 28px
+		font-size: 18px
+		font-weight: 400
+
+	.home-hero__visual
+		max-width: 500px
+		margin: 0 auto
+
+	// Projects: less empty space; each section is as tall as its picture needs
+	// (the pictures are placed freely, so the height is set here)
 	.web-design
 		padding-top: 160px
 
@@ -14,35 +44,103 @@
 	.web-design .blurb__heading
 		font-size: 46px
 
-	// Symmedia: a bigger picture (it may run off the left edge) and a bigger circle,
-	// centred on the title; the section is as tall as the circle needs
 	.web-design.symmedia
-		min-height: calc(360px + 34.5vw)
+		min-height: calc(300px + 50vw)
 
+	.web-design.automatli
+		min-height: 800px
+
+	.web-design.sojournal:not(.symmedia)
+		min-height: 760px
+
+	.web-design.abk
+		min-height: 900px
+
+	// Symmedia: title and text centred on top, a big picture under it, the circle around both
 	.web-design.sojournal.symmedia
-		.web-design__visual
-			--w: 60vw
+		> .web-design__wrapper
+			top: 110px
+			right: 0
+			left: 0
+			width: 100%
+			transform: none
+			text-align: center
 
-		.web-design__visual img
-			margin-top: calc(70px - .276 * var(--w))
-			margin-left: calc(1360px + 1vw - 1.5 * var(--w))
+			.web-design__content
+				margin: 0 auto
 
-		.web-design__visual .circle
-			top: 130px
-			left: calc(1240px + 1vw - .5 * var(--w))
-			width: calc(1.15 * var(--w))
-			height: calc(1.15 * var(--w))
+		> .web-design__visual
+			top: 0
+			right: auto
+			left: 0
+			width: 100%
+			height: 100%
+			// no scroll effect on this picture here, so it stays under the text
+			transform: none !important
 
-	// Opened projects on the right (Symmedia, Sojournal): the text in two columns across the page,
-	// so it ends above the picture instead of running over it
+			&.move-out-side
+				left: -200vw
+
+			img
+				position: absolute
+				top: 310px
+				left: 50%
+				width: 90vw
+				max-width: none
+				margin: 0
+				transform: translateX(-50%)
+
+			.circle
+				top: calc(240px + 22vw)
+				left: 50%
+				width: 92vw
+				height: 92vw
+				transform: translate(-50%, -50%)
+
+		// opened: the text above, the detail picture under it
+		.project img
+			top: 430px
+			left: calc(50% - 120px)
+
+		.project.shown
+			max-height: 1230px
+
+	.web-design.sojournal:not(.symmedia) .project.shown
+		max-height: 960px
+
+	// Opened projects on the right (Symmedia, Sojournal): the text in one column, above the picture
 	.web-design.right .project .project-copy-container
 		top: 180px
 		right: 40px
 		left: 40px
 		width: auto
-		flex-direction: row
-		gap: 2rem
+		max-width: 640px
+		flex-direction: column
+		gap: 0
 
 	.web-design.right .project .project-copy-container .project-copy
-		width: 50%
+		width: 100%
+		padding-right: 0
 		border-right: 0
+
+// Tablets on their side (touch screens only, so desktop windows are not affected):
+// the same lighter title, and a much bigger Symmedia picture (it may run off the left edge)
+@media (min-width: 992px) and (max-width: 1400px) and (orientation: landscape) and (pointer: coarse)
+	.home-hero__title,
+	.home-hero__title:lang(de)
+		font-size: 50px
+		font-weight: 700
+		line-height: 1.2
+		letter-spacing: -1px
+
+	.home-hero__lead
+		font-size: 18px
+		font-weight: 400
+
+	.web-design.sojournal.symmedia
+		.web-design__visual
+			--w: calc(68vw - 130px)
+
+		.web-design__visual .circle
+			width: calc(1.129 * var(--w))
+			height: calc(1.129 * var(--w))
