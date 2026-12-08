@@ -54,6 +54,8 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 	contactTitle: 'Lass uns reden.',
 	contactLead: 'Du suchst einen Designer für dein Produkt oder willst einfach Hallo sagen? Ich freue mich, von dir zu hören.',
 	contactEmailLabel: 'Schreib mir eine E-Mail',
+	copyEmail: 'E-Mail-Adresse kopieren',
+	copied: 'Kopiert',
 	contactLinkedinLabel: 'Vernetz dich auf LinkedIn',
 	contactPhoneLabel: 'Ruf mich an',
 

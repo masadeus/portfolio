@@ -152,3 +152,97 @@
 
 		&__value
 			font-size: 17px
+
+// Email card: the address opens the mail app, the button next to it copies it
+.contact-item--copy
+	padding: 0
+	gap: 0
+
+	&:hover,
+	&:focus-within
+		transform: translateX(6px)
+		box-shadow: 0 18px 28px -16px rgba(0, 0, 0, .3)
+
+	.contact-item__link
+		display: flex
+		flex: 1
+		min-width: 0
+		align-items: center
+		gap: 20px
+		padding: 20px 24px
+		color: inherit
+
+	@media (max-width: 767px)
+		.contact-item__link
+			gap: 14px
+			padding: 16px 18px
+
+.contact-item__copy
+	position: relative
+	display: flex
+	flex: none
+	align-items: center
+	justify-content: center
+	align-self: stretch
+	width: 64px
+	padding: 0
+	color: $c-secondary
+	background: none
+	border: 0
+	border-left: 1px solid #eee
+	border-radius: 0
+	box-shadow: none
+	cursor: pointer
+	transition: color .2s, background-color .2s
+
+	&:hover,
+	&:focus-visible
+		color: $c-highlight
+		background: #eef8f8
+
+	svg
+		width: 22px
+		height: 22px
+
+	.contact-item__done-icon
+		display: none
+
+	&.is-copied
+		color: $c-highlight
+
+		.contact-item__copy-icon
+			display: none
+
+		.contact-item__done-icon
+			display: block
+
+	// small "Copied" label above the button
+	.contact-item__copied
+		position: absolute
+		bottom: calc(100% + 6px)
+		left: 50%
+		padding: 4px 8px
+		color: $white
+		font-size: 12px
+		font-weight: 700
+		white-space: nowrap
+		background: $c-primary
+		opacity: 0
+		pointer-events: none
+		transform: translate(-50%, 4px)
+		transition: opacity .2s, transform .2s
+
+	&.is-copied .contact-item__copied
+		opacity: 1
+		transform: translate(-50%, 0)
+
+	@media (max-width: 767px)
+		width: 52px
+
+.visually-hidden
+	position: absolute
+	width: 1px
+	height: 1px
+	overflow: hidden
+	clip: rect(0 0 0 0)
+	white-space: nowrap

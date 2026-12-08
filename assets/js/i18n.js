@@ -21,6 +21,7 @@
 		email: 'Schreib mir eine E-Mail',
 		navMain: 'Hauptnavigation',
 		navProjects: 'Projekte',
+		navContact: 'Kontakt',
 		navCaseStudies: 'Case Studies',
 		navUxType: 'UX Case Study',
 		navUxTitle: 'Operator-Onboarding',
