@@ -100,7 +100,7 @@
 		// opened: the text above, the detail picture under it, 1.5 times bigger, from the left edge
 		// (so the desktop screen and its cards show), just under the buttons
 		.project img
-			top: 360px
+			top: 470px
 			left: -40px
 			width: 225%
 			height: auto
@@ -109,18 +109,22 @@
 			transform: none
 
 		.project.shown
-			max-height: 1230px
+			max-height: 1340px
 
 	.web-design.sojournal:not(.symmedia) .project.shown
-		max-height: 960px
+		max-height: 1050px
 
-	// Opened projects on the right (Symmedia, Sojournal): the text in one column, above the picture
+		img
+			top: 500px
+
+	// Opened projects on the right (Symmedia, Sojournal): the text in one narrow column on the right
+	// (like Automat.li and ABK, but one column), the picture under it
 	.web-design.right .project .project-copy-container
 		top: 180px
 		right: 40px
-		left: 40px
+		left: 50%
 		width: auto
-		max-width: 640px
+		max-width: 420px
 		flex-direction: column
 		gap: 0
 

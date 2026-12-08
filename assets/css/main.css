@@ -3125,7 +3125,7 @@ body .contact__lead {
     transform: translate(-50%, -50%);
   }
   .web-design.sojournal.symmedia .project img {
-    top: 360px;
+    top: 470px;
     left: -40px;
     width: 225%;
     height: auto;
@@ -3134,19 +3134,22 @@ body .contact__lead {
     transform: none;
   }
   .web-design.sojournal.symmedia .project.shown {
-    max-height: 1230px;
+    max-height: 1340px;
   }
 
   .web-design.sojournal:not(.symmedia) .project.shown {
-    max-height: 960px;
+    max-height: 1050px;
+  }
+  .web-design.sojournal:not(.symmedia) .project.shown img {
+    top: 500px;
   }
 
   .web-design.right .project .project-copy-container {
     top: 180px;
     right: 40px;
-    left: 40px;
+    left: 50%;
     width: auto;
-    max-width: 640px;
+    max-width: 420px;
     flex-direction: column;
     gap: 0;
   }
