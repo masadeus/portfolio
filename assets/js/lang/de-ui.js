@@ -127,7 +127,7 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 
 	// 04 · Closing thoughts
 	'ui.closing.1': '04 · Closing Thoughts',
-	'ui.closing.2': 'Vom Colour Space<br>zur Design Library',
+	'ui.closing.2': 'Der erste Schritt<br>der Design Library',
 	'ui.closing.3': 'Der Colour Space war nur der Anfang eines größeren Projekts: der Design Library für den Symmedia Hub. Er war ein notwendiger erster Schritt. Da Farbe, Kontrast und ein Großteil der Accessibility bereits geklärt waren, ließen sich die alten Komponenten viel effizienter neu gestalten.',
 	'ui.closing.4': 'Ein gemeinsamer Variablenraum zwischen den Figma-Komponenten und dem Front-End verbesserte außerdem den Handoff an die Entwickler. Er war auch der Anfang eines KI-gestützten Handoffs: Eine genaue Dokumentation gab der KI genug Kontext für genaue Ergebnisse.',
 
@@ -135,5 +135,10 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 	'ui.tools.1': 'Tools',
 	'ui.tools.2': 'Zurück zum Portfolio',
 	'ui.tools.3': 'Weiter: UX Case Study',
-	'ui.tools.4': '&copy; 2026 Albert Mas'
+	'ui.tools.4': '&copy; 2026 Albert Mas',
+	'ui.tools.5': 'Colour Space und Design Library',
+	'ui.tools.6': 'Figma Design Tokens',
+	'ui.tools.7': 'KI-Tools · Design Library',
+	'ui.tools.8': 'Nicht für den Colour Space genutzt: Sie kamen später dazu, für die größere Design Library.',
+	'ui.tools.9': 'Claude, über MCP mit Figma verbunden'
 } )
