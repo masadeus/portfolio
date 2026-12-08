@@ -1,0 +1,89 @@
+// Phones only (the desktop version stays as it is)
+
+@media (max-width: 767px)
+
+	// Homepage: scrolling stops on each project, centred on the screen
+	// (markers made by project-snap.js); the hero, case studies, contact and footer are stops too.
+	// "proximity": it only catches when you are close, so opened projects still scroll freely.
+	html:has(.web-design)
+		scroll-snap-type: y proximity
+
+	.home-hero,
+	.showcase,
+	.contact
+		scroll-snap-align: start
+
+	.site-footer
+		scroll-snap-align: end
+
+	.snap-anchor
+		position: absolute
+		left: 0
+		width: 1px
+		pointer-events: none
+		scroll-snap-align: center
+
+	// Opened projects: the text like the intro (smaller, regular weight, same colour), full width
+	body .web-design .project .project-copy-container
+		padding: 0 20px
+
+	body .web-design .project .project-copy
+		width: 100%
+		padding-right: 0
+		color: $c-primary
+		font-size: 15px
+		font-weight: 400
+		line-height: 1.7
+
+	// Case studies: running text the size of the text in the cards
+	.case-study
+		.cs-columns p,
+		.cs-dropcap,
+		.cs-feature__copy p,
+		.cs-impact__intro,
+		.cs-impact__list li,
+		.cs-list li,
+		.cs-narrow,
+		.cs-needs li,
+		.cs-note,
+		.cs-plan__part p,
+		.cs-summary__list li,
+		.cs-facts__item dd
+			font-size: 15px
+			line-height: 1.7
+
+		.cs-brief__text
+			font-size: 18px
+			font-weight: 600
+
+	// A long word never runs out of its box: long words (14+ letters) may be split with a hyphen,
+	// and a word that still doesn't fit breaks anyway
+	.case-study main,
+	.project-copy,
+	.showcase,
+	.contact
+		overflow-wrap: break-word
+		-webkit-hyphens: auto
+		hyphens: auto
+		hyphenate-limit-chars: 14 6 6
+		-webkit-hyphenate-limit-before: 6
+		-webkit-hyphenate-limit-after: 6
+
+	// End of the case studies: the button fits its text, the next-case link sits under it, smaller
+	.cs-end
+		flex-direction: column
+		align-items: flex-start
+		gap: 18px
+
+		.frame-button
+			display: inline-flex
+			flex-shrink: 0
+
+		.transform-link
+			display: inline-block
+			max-width: 100%
+			overflow: hidden
+			font-size: 14px
+			font-weight: 600
+			white-space: nowrap
+			text-overflow: ellipsis

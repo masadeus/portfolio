@@ -2668,8 +2668,8 @@ input[type=button]:focus {
   .web-design.sojournal.symmedia .web-design__visual .circle {
     top: -40px;
     left: 402px;
-    width: 780px;
-    height: 780px;
+    width: 640px;
+    height: 640px;
     border-radius: 50%;
   }
 }
@@ -2911,5 +2911,92 @@ body .cs-tools__title {
 body .contact__lead {
     font-size: 17px;
     font-weight: 500;
+  }
+}
+@media (max-width: 767px) {
+  html:has(.web-design) {
+    scroll-snap-type: y proximity;
+  }
+
+  .home-hero,
+.showcase,
+.contact {
+    scroll-snap-align: start;
+  }
+
+  .site-footer {
+    scroll-snap-align: end;
+  }
+
+  .snap-anchor {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    pointer-events: none;
+    scroll-snap-align: center;
+  }
+
+  body .web-design .project .project-copy-container {
+    padding: 0 20px;
+  }
+
+  body .web-design .project .project-copy {
+    width: 100%;
+    padding-right: 0;
+    color: #585858;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .case-study .cs-columns p,
+.case-study .cs-dropcap,
+.case-study .cs-feature__copy p,
+.case-study .cs-impact__intro,
+.case-study .cs-impact__list li,
+.case-study .cs-list li,
+.case-study .cs-narrow,
+.case-study .cs-needs li,
+.case-study .cs-note,
+.case-study .cs-plan__part p,
+.case-study .cs-summary__list li,
+.case-study .cs-facts__item dd {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .case-study .cs-brief__text {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .case-study main,
+.project-copy,
+.showcase,
+.contact {
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 6;
+    -webkit-hyphenate-limit-before: 6;
+    -webkit-hyphenate-limit-after: 6;
+  }
+
+  .cs-end {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .cs-end .frame-button {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .cs-end .transform-link {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 }
