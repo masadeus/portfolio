@@ -9,7 +9,7 @@
 	<meta name="description" content="Albert Mas UX/UI portfolio">
 	<meta name="keywords" content="Albert Mas, Albert Mas Lacarra, portfolio, UX design, albert mas lacarra portfolio">
 	<meta name="author" content="Bucky Maler">
-	<link rel="stylesheet" href="assets/css/main.css?v=20261208k">
+	<link rel="stylesheet" href="assets/css/main.css?v=20261208l">
 </head>
 
 <body>
@@ -139,8 +139,8 @@
 					</div>
 				</div>
 				<picture>
-					<source srcset="./assets/img/symmedia/symmedia-hub-large.webp?v=20261208k" type="image/webp">
-					<img src="./assets/img/symmedia/symmedia-hub-large.png?v=20261208k"
+					<source srcset="./assets/img/symmedia/symmedia-hub-large.webp?v=20261208l" type="image/webp">
+					<img src="./assets/img/symmedia/symmedia-hub-large.png?v=20261208l"
 						alt="Isometric view of the Symmedia Hub: the desktop home, three mobile homes in different brand colours, and cards for users, service cases and applications"
 						data-i18n-alt="symmediaLargeAlt">
 				</picture>
@@ -470,10 +470,10 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
 	<!-- jQuery local fallback -->
 	<script>window.jQuery || document.write( '<script src="assets/js/vendor/jquery-2.2.4.min.js"><\/script>' )</script>
-	<script src="assets/js/lang/de-home.js?v=20261208k"></script>
-	<script src="assets/js/i18n.js?v=20261208k"></script>
-	<script src="assets/js/topbar.js?v=20261208k"></script>
-	<script src="assets/js/new-functions.js?v=20261208k"></script>
+	<script src="assets/js/lang/de-home.js?v=20261208l"></script>
+	<script src="assets/js/i18n.js?v=20261208l"></script>
+	<script src="assets/js/topbar.js?v=20261208l"></script>
+	<script src="assets/js/new-functions.js?v=20261208l"></script>
 	<script>
 		// A reload always opens the page at the top: no jumping to a project because of
 		// a leftover #work in the address or the browser's remembered scroll position.
@@ -509,26 +509,50 @@
 		window.addEventListener( 'resize', wrapLeadAroundCircle )
 		window.addEventListener( 'load', wrapLeadAroundCircle )
 
-		// Copy button next to the email address (falls back for browsers without the clipboard API)
+		// Copy button next to the email address.
+		// The classic copy runs first, directly inside the click (works in Safari, also for local files);
+		// the newer clipboard API is the backup; if both fail, the address is selected for copying by hand.
+		function copyClassic( text ) {
+			const field = document.createElement( 'textarea' )
+			field.value = text
+			field.setAttribute( 'readonly', '' )
+			field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none'
+			document.body.appendChild( field )
+			field.focus()
+			field.select()
+			field.setSelectionRange( 0, text.length )
+			let ok = false
+			try { ok = document.execCommand( 'copy' ) } catch ( e ) {}
+			field.remove()
+			return ok
+		}
+		function showCopied( button ) {
+			const status = button.parentElement.querySelector( '[role="status"]' )
+			const copied = window.i18n ? window.i18n.t( 'copied' ) : 'Copied'
+			button.classList.add( 'is-copied' )
+			if ( status ) status.textContent = copied
+			clearTimeout( button._t )
+			button._t = setTimeout( () => { button.classList.remove( 'is-copied' ); if ( status ) status.textContent = '' }, 2000 )
+		}
+		function selectAddress( button ) {
+			const value = button.parentElement.querySelector( '.contact-item__value' )
+			if ( !value ) return
+			const range = document.createRange()
+			range.selectNodeContents( value )
+			const selection = window.getSelection()
+			selection.removeAllRanges()
+			selection.addRange( range )
+		}
 		document.querySelectorAll( '.contact-item__copy' ).forEach( button => {
-			button.addEventListener( 'click', async () => {
+			button.addEventListener( 'click', event => {
+				event.preventDefault()
 				const text = button.dataset.copy
-				let ok = false
-				try { await navigator.clipboard.writeText( text ); ok = true } catch ( e ) {
-					const field = document.createElement( 'textarea' )
-					field.value = text; field.setAttribute( 'readonly', '' )
-					field.style.position = 'fixed'; field.style.opacity = '0'
-					document.body.appendChild( field ); field.select()
-					try { ok = document.execCommand( 'copy' ) } catch ( e2 ) {}
-					field.remove()
+				if ( copyClassic( text ) ) { showCopied( button ); button.focus(); return }
+				if ( navigator.clipboard && navigator.clipboard.writeText ) {
+					navigator.clipboard.writeText( text ).then( () => showCopied( button ), () => selectAddress( button ) )
+				} else {
+					selectAddress( button )
 				}
-				if ( !ok ) return
-				const status = button.parentElement.querySelector( '[role="status"]' )
-				const copied = window.i18n ? window.i18n.t( 'copied' ) : 'Copied'
-				button.classList.add( 'is-copied' )
-				if ( status ) status.textContent = copied
-				clearTimeout( button._t )
-				button._t = setTimeout( () => { button.classList.remove( 'is-copied' ); if ( status ) status.textContent = '' }, 2000 )
 			} )
 		} )
 
