@@ -69,6 +69,31 @@
 		-webkit-hyphenate-limit-before: 6
 		-webkit-hyphenate-limit-after: 6
 
+	// Short screens: no eyebrow above "Hi, I'm Albert." so the whole portrait fits (hero-fit.js)
+	.home-hero--compact .cs-eyebrow
+		display: none
+
+	.home-hero--compact .home-hero__copy
+		padding: 18px 0
+
+	// Contact cards: the icon above, so the label and the address each fit on one line
+	.contact__list a.contact-item,
+	.contact__list .contact-item--copy .contact-item__link
+		flex-direction: column
+		align-items: flex-start
+		justify-content: flex-start
+		gap: 10px
+
+	.contact-item__text
+		min-width: 0
+
+	.contact-item__label,
+	.contact-item__value
+		white-space: nowrap
+
+	.contact-item__value
+		overflow-wrap: normal
+
 	// End of the case studies: the button fits its text, the next-case link sits under it, smaller
 	.cs-end
 		flex-direction: column

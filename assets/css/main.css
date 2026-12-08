@@ -2981,6 +2981,35 @@ body .contact__lead {
     -webkit-hyphenate-limit-after: 6;
   }
 
+  .home-hero--compact .cs-eyebrow {
+    display: none;
+  }
+
+  .home-hero--compact .home-hero__copy {
+    padding: 18px 0;
+  }
+
+  .contact__list a.contact-item,
+.contact__list .contact-item--copy .contact-item__link {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .contact-item__text {
+    min-width: 0;
+  }
+
+  .contact-item__label,
+.contact-item__value {
+    white-space: nowrap;
+  }
+
+  .contact-item__value {
+    overflow-wrap: normal;
+  }
+
   .cs-end {
     flex-direction: column;
     align-items: flex-start;
