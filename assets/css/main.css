@@ -2465,6 +2465,15 @@ input[type=button]:focus {
     margin: calc(42px + (482px - var(--w)) * .276) 0 0 0;
   }
 }
+.web-design.sojournal.symmedia .project.shown {
+  max-height: 1480px;
+}
+@media (max-width: 767px) {
+  .web-design.sojournal.symmedia .project.shown {
+    max-height: 1150px;
+    height: 980px;
+  }
+}
 .web-design.sojournal.symmedia .web-design__visual .circle {
   top: 420px;
   left: calc(1180px + 1vw - .5 * var(--w));
