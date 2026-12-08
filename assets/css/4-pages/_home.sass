@@ -455,6 +455,9 @@ summary
 		.web-design__visual
 			--w: 170vw
 
+		.web-design__visual img
+			margin: calc(42px + (482px - var(--w)) * .276) 0 0 0
+
 		// The open project: one line at the end (the section's) and no empty strip under the image
 		.project
 			border-bottom: 0
@@ -474,20 +477,6 @@ summary
 	@media (max-width: 411px)
 		.project.shown img
 			top: max(100px, calc(115px + (375px - 100vw) * 1.8))
-
-	// Phones on their side: a smaller picture above the text, the circle around the picture
-	@media (max-width: 767px) and (orientation: landscape)
-		.web-design__visual
-			--w: min(440px, 66vw)
-
-		.web-design__visual .circle
-			top: -137px
-			left: 350px
-			width: calc(1.25 * var(--w))
-			height: calc(1.25 * var(--w))
-
-		.web-design__visual img
-			margin: calc(42px + (482px - var(--w)) * .276) 0 0 0
 
 	// The detail image (symmedia-hub-large) is cut on purpose at the bottom of the open project:
 	// the lowest screen (FEMO) shows about half, the others only lose a corner
@@ -535,6 +524,17 @@ summary
 			width: 640px
 			height: 640px
 			border-radius: 50%
+
+	// Phones on their side: a smaller picture above the text, the circle around the picture
+	@media (max-width: 767px) and (orientation: landscape)
+		.web-design__visual
+			--w: min(440px, 66vw)
+
+		.web-design__visual .circle
+			top: -137px
+			left: 350px
+			width: calc(1.25 * var(--w))
+			height: calc(1.25 * var(--w))
 
 /************************* Sojournal *************************/
 
