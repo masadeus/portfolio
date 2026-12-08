@@ -1,0 +1,34 @@
+// Phones: one style for all titles, on the homepage and in both case studies
+// (a little smaller and less bold than on desktop)
+
+@media (max-width: 767px)
+	// Page and section titles
+	body .home-hero__title,
+	body .home-hero__title:lang(de),
+	body .cs-hero__title,
+	body .cs-section__title,
+	body .showcase__title,
+	body .contact__title,
+	body .blurb__heading
+		font-size: 30px
+		font-weight: 700
+		line-height: 1.25
+		letter-spacing: -.5px
+
+	// Titles of cards and sub-sections
+	body .showcase-card__title,
+	body .cs-card__title,
+	body .cs-plan__title,
+	body .cs-subtitle,
+	body .cs-tools__title
+		font-size: 19px
+		font-weight: 600
+		line-height: 1.35
+		letter-spacing: 0
+
+	// Intro texts under the titles
+	body .home-hero__lead,
+	body .cs-hero__lead,
+	body .contact__lead
+		font-size: 17px
+		font-weight: 500

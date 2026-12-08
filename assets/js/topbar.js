@@ -28,6 +28,8 @@
 			menuButton.setAttribute( 'aria-expanded', open ? 'true' : 'false' )
 			menuList.hidden = !open
 		}
+		// a choice in the menu closes it (phones: Projects / Case studies scroll on the homepage)
+		menuList.querySelectorAll( 'a' ).forEach( link => link.addEventListener( 'click', () => setOpen( false ) ) )
 		menuButton.addEventListener( 'click', event => {
 			event.stopPropagation()
 			setOpen( menuList.hidden )

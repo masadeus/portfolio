@@ -126,21 +126,19 @@ summary
 			height: auto
 			aspect-ratio: 1
 
-	// Phones: no big title (it stays for screen readers and search engines);
-	// the page starts with the eyebrow and the intro, a bit closer to the top bar
+	// Phones: only "Hi, I'm Albert." (title size: see _mobile-titles.sass),
+	// a bit closer to the top bar
 	@media (max-width: 767px)
 		&__copy
 			padding-top: 84px
 
 		&__title,
 		&__title:lang(de)
-			position: absolute
-			width: 1px
-			height: 1px
-			margin: 0
-			overflow: hidden
-			clip: rect(0 0 0 0)
-			white-space: nowrap
+			width: auto
+
+			br,
+			.home-hero__title-more
+				display: none
 
 		&__lead
 			font-size: 17px
@@ -496,10 +494,11 @@ summary
 
 	@media (max-width: 767px)
 		.web-design__visual .circle
-			top: -90px
-			left: 320px
-			width: 540px
-			height: 540px
+			// bigger and a little to the right, so the title and text sit fully inside it
+			top: -40px
+			left: 402px
+			width: 780px
+			height: 780px
 			border-radius: 50%
 
 /************************* Sojournal *************************/

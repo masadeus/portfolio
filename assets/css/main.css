@@ -754,6 +754,17 @@ input[type=button]:focus {
 .topbar__menu {
   position: relative;
 }
+.topbar__mob {
+  display: none;
+}
+@media (max-width: 767px) {
+  .topbar__desk {
+    display: none;
+  }
+  .topbar__mob {
+    display: revert;
+  }
+}
 @media (hover: hover) and (min-width: 768px) {
   .topbar__menu:hover .topbar__menu-list[hidden] {
     display: block;
@@ -2259,13 +2270,12 @@ input[type=button]:focus {
     padding-top: 84px;
   }
   .home-hero__title, .home-hero__title:lang(de) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+    width: auto;
+  }
+  .home-hero__title br,
+.home-hero__title .home-hero__title-more, .home-hero__title:lang(de) br,
+.home-hero__title:lang(de) .home-hero__title-more {
+    display: none;
   }
   .home-hero__lead {
     font-size: 17px;
@@ -2627,10 +2637,10 @@ input[type=button]:focus {
 }
 @media (max-width: 767px) {
   .web-design.sojournal.symmedia .web-design__visual .circle {
-    top: -90px;
-    left: 320px;
-    width: 540px;
-    height: 540px;
+    top: -40px;
+    left: 402px;
+    width: 780px;
+    height: 780px;
     border-radius: 50%;
   }
 }
@@ -2836,5 +2846,37 @@ input[type=button]:focus {
 @media (max-width: 767px) {
   section.web-design {
     padding: 200px 0 0 0;
+  }
+}
+@media (max-width: 767px) {
+  body .home-hero__title,
+body .home-hero__title:lang(de),
+body .cs-hero__title,
+body .cs-section__title,
+body .showcase__title,
+body .contact__title,
+body .blurb__heading {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  body .showcase-card__title,
+body .cs-card__title,
+body .cs-plan__title,
+body .cs-subtitle,
+body .cs-tools__title {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  body .home-hero__lead,
+body .cs-hero__lead,
+body .contact__lead {
+    font-size: 17px;
+    font-weight: 500;
   }
 }

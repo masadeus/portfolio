@@ -62,6 +62,17 @@
 	&__menu
 		position: relative
 
+	// Phones get their own menu: "Selected work" with Projects and Case studies
+	&__mob
+		display: none
+
+	@media (max-width: 767px)
+		&__desk
+			display: none
+
+		&__mob
+			display: revert
+
 	// Desktop: the menu also opens on hover (works without the script too)
 	@media (hover: hover) and (min-width: 768px)
 		&__menu:hover &__menu-list[hidden]

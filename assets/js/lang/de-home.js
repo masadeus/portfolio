@@ -2,8 +2,8 @@
 // Keys match the data-i18n attributes in the page; the English lives in the HTML.
 window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 	// Hero
-	heroTitle: 'Hi, ich bin Albert.<br>Ich gestalte<br>digitale<br>Produkte.',
-	heroLead: 'Mit über 12 Jahren Erfahrung in UX/UI-Design und Spezialisierung auf SaaS-Anwendungen gestalte ich nutzerfreundliche, ansprechende und barrierefreie digitale Produkte, die echte Probleme lösen und Mehrwert für Kunden und Unternehmen schaffen.',
+	heroTitle: 'Hi, ich bin Albert.<br><span class="home-hero__title-more">Ich gestalte<br>digitale<br>Produkte.</span>',
+	heroLead: 'Mit über 12 Jahren Erfahrung in UX/UI-Design gestalte ich nutzerfreundliche, ansprechende und barrierefreie digitale Produkte, die echte Probleme lösen und Mehrwert für Unternehmen schaffen.',
 	seeWork: 'Meine Projekte ansehen',
 	portrait: 'Porträt von Albert Mas',
 
