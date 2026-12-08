@@ -910,13 +910,19 @@ input[type=button]:focus {
     pointer-events: none;
   }
   .topbar__name {
-    display: none;
+    margin-right: 18px;
+    padding-right: 18px;
+    border-right: 1px solid #ddd;
+    font-size: 17px;
+    line-height: 1;
+    letter-spacing: 0.5px;
   }
   .topbar__inner {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
   .topbar__actions {
     flex: 1;
+    min-width: 0;
     gap: 14px;
   }
   .topbar__nav {

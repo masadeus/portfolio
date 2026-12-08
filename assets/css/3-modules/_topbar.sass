@@ -209,7 +209,7 @@
 			margin-right: 6px
 			padding-right: 24px
 
-	// Phones: no room for the name next to the menu
+	// Phones: "AM" instead of the full name (back to the homepage), the menu right after it
 	@media (max-width: 767px)
 		height: 56px
 
@@ -220,13 +220,19 @@
 			pointer-events: none
 
 		&__name
-			display: none
+			margin-right: 18px
+			padding-right: 18px
+			border-right: 1px solid #ddd
+			font-size: 17px
+			line-height: 1
+			letter-spacing: .5px
 
 		&__inner
-			justify-content: flex-end
+			justify-content: flex-start
 
 		&__actions
 			flex: 1
+			min-width: 0
 			gap: 14px
 
 		&__nav
