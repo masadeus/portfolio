@@ -1,15 +1,14 @@
 This is Albert Mas UI/UX Design professional's portfolio.
 
-This project was developed with HTML5, Sass, jQuery, TweenLite, and ScrollMagic.
+Per a compilar els arxius .sass a main .css posar el command:
 
-Performance basics are covered: assets are minified into single CSS and JS files, and the images are optimized.
+```sh
+sass --watch --no-source-map assets/css/main.sass:assets/css/main.css
+```
 
-I would like to thank Bucky and Web Donut for saving me a bunch of time ;)
+A CDMON només hi ha el domini comprat, el host està a GitHub Pages: https://github.com/masadeus/portfolio/
 
-## Misc:
-
-* Follow Bucky: [Twitter](https://twitter.com/BuckyMaler), [GitHub](https://github.com/BuckyMaler)
-* Follow Web Donut: [Twitter](https://twitter.com/@thewebdonut), [Dribbble](https://dribbble.com/WebDonut)
+Per a canviar la branch que s'està mostrant, anar a https://github.com/masadeus/portfolio/settings/pages i seleccionar la branch a "Deploy from a branch".
 
 ## Reusable framed link
 
