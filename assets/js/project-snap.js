@@ -2,8 +2,8 @@
 // a slow drag scrolls normally. Stops: the top of the page, each project centred on the screen,
 // the case studies, contact and the end of the page.
 // Each project gets an invisible marker (.snap-anchor) covering its picture and its text.
-// If the next stop is far away (for example inside an opened project), the swipe scrolls normally,
-// so long texts can still be read.
+// A quick swipe always moves exactly one stop. Through an opened project it moves one screen
+// at a time, so its text can still be read.
 ( function () {
 	const sections = [ ...document.querySelectorAll( '.web-design' ) ]
 	if ( !sections.length ) return
@@ -82,22 +82,43 @@
 		samples = []
 		if ( Math.abs( speed ) < 0.5 || Math.abs( distance ) < 30 ) return   // slow drag: normal scrolling
 
+		// Always exactly one stop further, however long or fast the swipe was
 		const down = speed > 0
 		const list = stops()
-		const target = down
+		let target = down
 			? list.find( s => s > startScroll + 10 )
 			: [ ...list ].reverse().find( s => s < startScroll - 10 )
 		if ( target === undefined ) return
-		if ( Math.abs( target - startScroll ) > window.innerHeight * 1.6 ) return   // far away: normal scrolling
 
-		// stop the browser's own momentum, then glide to the stop
-		const root = document.documentElement
-		root.style.overflow = 'hidden'
-		requestAnimationFrame( () => {
-			root.style.overflow = ''
-			window.scrollTo( { top: target, behavior: 'smooth' } )
+		// An opened project in between: move one screen at a time, so its text can be read
+		const h = window.innerHeight
+		const from = Math.min( startScroll, target )
+		const to = Math.max( startScroll, target ) + h
+		const openInBetween = [ ...document.querySelectorAll( '.project.shown' ) ].some( p => {
+			const r = p.getBoundingClientRect()
+			const top = r.top + window.scrollY
+			return top < to && top + r.height > from
 		} )
+		if ( openInBetween && Math.abs( target - startScroll ) > h * .85 ) {
+			target = startScroll + ( down ? 1 : -1 ) * Math.round( h * .85 )
+		}
+
+		glide( target )
 	}, { passive: true } )
+
+	// Stop the browser's own momentum (it would carry the page past the stop), then glide there
+	const glide = target => {
+		const root = document.documentElement
+		const body = document.body
+		root.style.overflow = 'hidden'
+		body.style.overflow = 'hidden'
+		window.scrollTo( { top: window.scrollY, behavior: 'instant' } )
+		setTimeout( () => {
+			root.style.overflow = ''
+			body.style.overflow = ''
+			window.scrollTo( { top: target, behavior: 'smooth' } )
+		}, 40 )
+	}
 
 	let queued = false
 	const update = () => {

@@ -1,14 +1,14 @@
+// Homepage: invisible markers over each project, used by project-snap.js on phones
+// (a quick swipe goes to the next project). Taken out of the layout on every screen size.
+.snap-anchor
+	position: absolute
+	left: 0
+	width: 1px
+	pointer-events: none
+
 // Phones only (the desktop version stays as it is)
 
 @media (max-width: 767px)
-
-	// Homepage: invisible markers over each project, used by project-snap.js
-	// (a quick swipe goes to the next project, a slow drag scrolls normally)
-	.snap-anchor
-		position: absolute
-		left: 0
-		width: 1px
-		pointer-events: none
 
 	// Opened projects: the text like the intro (smaller, regular weight, same colour), full width
 	body .web-design .project .project-copy-container

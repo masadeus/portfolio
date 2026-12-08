@@ -1,0 +1,48 @@
+// Tablets held upright (iPad mini to iPad Pro in portrait): the desktop layout, but tighter.
+// Desktop and phones are not affected.
+
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait)
+
+	// Less empty space above and below each project
+	.web-design
+		padding-top: 160px
+
+	.web-design .project:not(.shown)
+		max-height: 0
+		padding: 0
+
+	.web-design .blurb__heading
+		font-size: 46px
+
+	// Symmedia: a bigger picture (it may run off the left edge) and a bigger circle,
+	// centred on the title; the section is as tall as the circle needs
+	.web-design.symmedia
+		min-height: calc(360px + 34.5vw)
+
+	.web-design.sojournal.symmedia
+		.web-design__visual
+			--w: 60vw
+
+		.web-design__visual img
+			margin-top: calc(70px - .276 * var(--w))
+			margin-left: calc(1360px + 1vw - 1.5 * var(--w))
+
+		.web-design__visual .circle
+			top: 130px
+			left: calc(1240px + 1vw - .5 * var(--w))
+			width: calc(1.15 * var(--w))
+			height: calc(1.15 * var(--w))
+
+	// Opened projects on the right (Symmedia, Sojournal): the text in two columns across the page,
+	// so it ends above the picture instead of running over it
+	.web-design.right .project .project-copy-container
+		top: 180px
+		right: 40px
+		left: 40px
+		width: auto
+		flex-direction: row
+		gap: 2rem
+
+	.web-design.right .project .project-copy-container .project-copy
+		width: 50%
+		border-right: 0
