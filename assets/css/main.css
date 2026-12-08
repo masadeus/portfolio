@@ -945,7 +945,8 @@ input[type=button]:focus {
 .showcase__cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
+  gap: 32px;
+  max-width: 900px;
 }
 @media (max-width: 991px) {
   .showcase {
@@ -990,7 +991,7 @@ input[type=button]:focus {
   transform: translateX(6px);
 }
 .showcase-card__image {
-  aspect-ratio: 16/10;
+  aspect-ratio: 2/1;
   overflow: hidden;
   background: linear-gradient(to right, #fbdbea, #dbe7fb);
 }
@@ -1002,11 +1003,14 @@ input[type=button]:focus {
   object-position: top center;
   transition: transform 0.4s;
 }
+.showcase-card__image .showcase-card__img--alias {
+  object-position: left top;
+}
 .showcase-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 28px 28px 30px;
+  padding: 22px 24px 24px;
 }
 .showcase-card__eyebrow {
   margin: 0 0 8px;
@@ -1017,15 +1021,15 @@ input[type=button]:focus {
   text-transform: uppercase;
 }
 .showcase-card__title {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: #585858;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
   line-height: 1.25;
 }
 .showcase-card__text {
-  margin: 0 0 24px;
-  font-size: 16px;
+  margin: 0 0 20px;
+  font-size: 15px;
   line-height: 1.6;
 }
 .showcase-card__link {

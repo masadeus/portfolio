@@ -40,7 +40,7 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 
 	// Case studies
 	showcaseEyebrow: 'Case Studies · Symmedia Hub',
-	showcaseTitle: 'Die ganze Geschichte, von der Research bis zum UI',
+	showcaseTitle: 'Ein detaillierter Einblick in meine neuesten Projekte',
 	showcaseUxEyebrow: 'UX Case Study',
 	showcaseUxTitle: 'Operator-Onboarding',
 	showcaseUxText: 'Wie Workshops, Research und ein KI-Assistent aus einem von Beratern begleiteten Setup ein Onboarding gemacht haben, das Betreiber selbst schaffen.',

@@ -18,7 +18,8 @@
 	&__cards
 		display: grid
 		grid-template-columns: repeat(2, minmax(0, 1fr))
-		gap: 40px
+		gap: 32px
+		max-width: 900px
 
 	@media (max-width: 991px)
 		padding: 90px 0 100px
@@ -59,7 +60,7 @@
 			transform: translateX(6px)
 
 	&__image
-		aspect-ratio: 16 / 10
+		aspect-ratio: 2 / 1
 		overflow: hidden
 		background: linear-gradient(to right, #fbdbea, #dbe7fb)
 
@@ -71,11 +72,15 @@
 			object-position: top center
 			transition: transform .4s
 
+		// the alias matrix: keep the brand columns and first swatches in view
+		.showcase-card__img--alias
+			object-position: left top
+
 	&__body
 		display: flex
 		flex: 1
 		flex-direction: column
-		padding: 28px 28px 30px
+		padding: 22px 24px 24px
 
 	&__eyebrow
 		margin: 0 0 8px
@@ -86,15 +91,15 @@
 		text-transform: uppercase
 
 	&__title
-		margin: 0 0 12px
+		margin: 0 0 10px
 		color: $c-primary
-		font-size: 26px
+		font-size: 22px
 		font-weight: 800
 		line-height: 1.25
 
 	&__text
-		margin: 0 0 24px
-		font-size: 16px
+		margin: 0 0 20px
+		font-size: 15px
 		line-height: 1.6
 
 	&__link
