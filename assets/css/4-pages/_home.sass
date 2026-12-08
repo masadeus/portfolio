@@ -126,12 +126,21 @@ summary
 			height: auto
 			aspect-ratio: 1
 
+	// Phones: no big title (it stays for screen readers and search engines);
+	// the page starts with the eyebrow and the intro, a bit closer to the top bar
 	@media (max-width: 767px)
+		&__copy
+			padding-top: 84px
+
 		&__title,
 		&__title:lang(de)
-			width: auto
-			font-size: 42px
-			font-weight: 700
+			position: absolute
+			width: 1px
+			height: 1px
+			margin: 0
+			overflow: hidden
+			clip: rect(0 0 0 0)
+			white-space: nowrap
 
 		&__lead
 			font-size: 17px
@@ -433,8 +442,16 @@ summary
 
 	// Phones: centred (the image is shifted by translateX(-50%) there)
 	@media (max-width: 767px)
+		// Bigger and cropped at both sides (about 20% of the image on each side is cut off)
 		.web-design__visual
-			--w: min(482px, calc(100vw - 30px))
+			--w: 170vw
+
+		// The open project: one line at the end (the section's) and no empty strip under the image
+		.project
+			border-bottom: 0
+
+		.project.shown
+			margin-bottom: -100px
 
 		.web-design__visual img
 			margin: calc(42px + (482px - var(--w)) * .276) 0 0 0

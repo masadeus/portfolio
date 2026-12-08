@@ -1125,10 +1125,13 @@ input[type=button]:focus {
     padding: 80px 0;
   }
   .contact__title {
-    font-size: 44px;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
   }
   .contact__lead {
     font-size: 17px;
+    font-weight: 500;
   }
   .contact__circle {
     width: 480px;
@@ -1204,7 +1207,11 @@ input[type=button]:focus {
     height: 40px;
   }
   .contact-item__value {
-    font-size: 17px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .contact-item__label {
+    font-size: 12px;
   }
 }
 
@@ -2248,10 +2255,17 @@ input[type=button]:focus {
   }
 }
 @media (max-width: 767px) {
+  .home-hero__copy {
+    padding-top: 84px;
+  }
   .home-hero__title, .home-hero__title:lang(de) {
-    width: auto;
-    font-size: 42px;
-    font-weight: 700;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .home-hero__lead {
     font-size: 17px;
@@ -2567,7 +2581,13 @@ input[type=button]:focus {
 }
 @media (max-width: 767px) {
   .web-design.sojournal.symmedia .web-design__visual {
-    --w: min(482px, calc(100vw - 30px));
+    --w: 170vw;
+  }
+  .web-design.sojournal.symmedia .project {
+    border-bottom: 0;
+  }
+  .web-design.sojournal.symmedia .project.shown {
+    margin-bottom: -100px;
   }
   .web-design.sojournal.symmedia .web-design__visual img {
     margin: calc(42px + (482px - var(--w)) * .276) 0 0 0;
