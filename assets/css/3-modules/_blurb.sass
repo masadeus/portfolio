@@ -12,6 +12,13 @@
 		font-size: 58px
 		font-weight: 700
 
+		// Tablets and desktop: extra bold project titles, and no "UX/UI Design" line under the name
+		@media (min-width: 768px)
+			font-weight: 800
+
+			& + .blurb__heading
+				display: none
+
 	&__copy
 		font-weight: 700
 

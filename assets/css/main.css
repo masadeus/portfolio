@@ -516,6 +516,14 @@ input[type=button]:focus {
   font-size: 58px;
   font-weight: 700;
 }
+@media (min-width: 768px) {
+  .blurb__heading {
+    font-weight: 800;
+  }
+  .blurb__heading + .blurb__heading {
+    display: none;
+  }
+}
 .blurb__copy {
   font-weight: 700;
 }
@@ -1003,8 +1011,9 @@ input[type=button]:focus {
   color: #585858;
   font-size: 48px;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -1px;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+  word-spacing: 2px;
 }
 .showcase__cards {
   display: grid;
