@@ -11,7 +11,7 @@
 	z-index: 50
 	height: 64px
 	border-bottom: 1px solid transparent
-	transition: background-color .2s, border-color .2s
+	transition: background-color .2s, border-color .2s, transform .3s, opacity .3s
 
 	&--scrolled
 		background-color: rgba(250, 250, 250, .92)
@@ -212,6 +212,12 @@
 	// Phones: no room for the name next to the menu
 	@media (max-width: 767px)
 		height: 56px
+
+		// Homepage: the bar slides in only once the page scrolls (more room for the first view)
+		&--home:not(.topbar--scrolled)
+			transform: translateY(-100%)
+			opacity: 0
+			pointer-events: none
 
 		&__name
 			display: none

@@ -704,7 +704,7 @@ input[type=button]:focus {
   z-index: 50;
   height: 64px;
   border-bottom: 1px solid transparent;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.3s, opacity 0.3s;
 }
 .topbar--scrolled {
   background-color: rgba(250, 250, 250, 0.92);
@@ -903,6 +903,11 @@ input[type=button]:focus {
 @media (max-width: 767px) {
   .topbar {
     height: 56px;
+  }
+  .topbar--home:not(.topbar--scrolled) {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
   }
   .topbar__name {
     display: none;
@@ -2266,8 +2271,18 @@ input[type=button]:focus {
   }
 }
 @media (max-width: 767px) {
+  .home-hero__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
   .home-hero__copy {
-    padding-top: 84px;
+    margin: auto 0;
+    padding: 32px 0;
+  }
+  .home-hero__lead {
+    margin-bottom: 24px;
   }
   .home-hero__title, .home-hero__title:lang(de) {
     width: auto;
@@ -2873,8 +2888,12 @@ body .cs-tools__title {
     letter-spacing: 0;
   }
 
-  body .home-hero__lead,
-body .cs-hero__lead,
+  body .home-hero__lead {
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  body .cs-hero__lead,
 body .contact__lead {
     font-size: 17px;
     font-weight: 500;
