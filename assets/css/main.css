@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*! normalize.css v3.0.2 | MIT License | git.io/normalize */
-@import url("https://fonts.googleapis.com/css2?family=Allura&family=Merriweather+Sans:wght@400;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=Merriweather+Sans:wght@400;500;600;700;800&display=swap");
 html {
   font-family: sans-serif;
   -ms-text-size-adjust: 100%;
@@ -223,6 +223,7 @@ th {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -234,6 +235,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .gigantic, .huge, .large, .bigger, .big,
@@ -914,6 +916,9 @@ input[type=button]:focus {
   }
   .topbar__link {
     font-size: 13px;
+  }
+  .topbar__nav > a.topbar__link {
+    display: none;
   }
   .topbar__menu-list {
     position: fixed;
@@ -2246,9 +2251,11 @@ input[type=button]:focus {
   .home-hero__title, .home-hero__title:lang(de) {
     width: auto;
     font-size: 42px;
+    font-weight: 700;
   }
   .home-hero__lead {
     font-size: 17px;
+    font-weight: 500;
   }
 }
 
