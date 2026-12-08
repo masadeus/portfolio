@@ -437,14 +437,14 @@ summary
 		.web-design__visual img
 			margin: calc(42px + (482px - var(--w)) * .276) 0 0 0
 
-	// The isometric detail image (symmedia-hub-large) is taller than the old one: more room when open
+	// The detail image (symmedia-hub-large) is cut on purpose at the bottom of the open project:
+	// the lowest screen (FEMO) shows about half, the others only lose a corner
 	.project.shown
-		max-height: 1480px
+		max-height: 1260px
 
-	@media (max-width: 767px)
-		.project.shown
-			max-height: 1150px
-			height: 980px
+	// clip only at the bottom edge (top and sides can still overflow)
+	.project
+		clip-path: inset(-100vh -100vw 0 -100vw)
 
 	// Centered behind the phones; lilac to mint, same pastel lightness as the other circles
 	// follows the image: 120px left of and 105px below its centre, and scales with it

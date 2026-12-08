@@ -2466,13 +2466,10 @@ input[type=button]:focus {
   }
 }
 .web-design.sojournal.symmedia .project.shown {
-  max-height: 1480px;
+  max-height: 1260px;
 }
-@media (max-width: 767px) {
-  .web-design.sojournal.symmedia .project.shown {
-    max-height: 1150px;
-    height: 980px;
-  }
+.web-design.sojournal.symmedia .project {
+  clip-path: inset(-100vh -100vw 0 -100vw);
 }
 .web-design.sojournal.symmedia .web-design__visual .circle {
   top: 420px;
