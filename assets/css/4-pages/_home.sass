@@ -439,8 +439,22 @@ summary
 
 	// The detail image (symmedia-hub-large) is cut on purpose at the bottom of the open project:
 	// the lowest screen (FEMO) shows about half, the others only lose a corner
-	.project.shown
-		max-height: 1260px
+	// Desktop: closer to the text (up and to the right); a little bigger on large screens.
+	// The open project's height keeps the same cut: ~85% of the image height shows.
+	@media (min-width: 768px)
+		.project img
+			top: 240px
+			left: calc(50% + 20px)
+
+		.project.shown
+			max-height: 1090px
+
+	@media (min-width: 1600px)
+		.project img
+			max-height: 1250px
+
+		.project.shown
+			max-height: 1217px
 
 	// clip only at the bottom edge (top and sides can still overflow)
 	.project

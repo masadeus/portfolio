@@ -2465,8 +2465,22 @@ input[type=button]:focus {
     margin: calc(42px + (482px - var(--w)) * .276) 0 0 0;
   }
 }
-.web-design.sojournal.symmedia .project.shown {
-  max-height: 1260px;
+@media (min-width: 768px) {
+  .web-design.sojournal.symmedia .project img {
+    top: 240px;
+    left: calc(50% + 20px);
+  }
+  .web-design.sojournal.symmedia .project.shown {
+    max-height: 1090px;
+  }
+}
+@media (min-width: 1600px) {
+  .web-design.sojournal.symmedia .project img {
+    max-height: 1250px;
+  }
+  .web-design.sojournal.symmedia .project.shown {
+    max-height: 1217px;
+  }
 }
 .web-design.sojournal.symmedia .project {
   clip-path: inset(-100vh -100vw 0 -100vw);
