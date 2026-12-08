@@ -33,7 +33,7 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 
 	// ABK
 	abkShort: 'Die ABK ist die Staatliche Akademie der Bildenden Künste Stuttgart',
-	abk1: 'Während meiner Zeit bei <a href="https://cdlx.de/" target="_blank" rel="noopener">CDLX</a> habe ich den Entwurf für die ABK-Website gemacht. Dabei habe ich einen eher radikalen Ansatz für Usability gewählt: Innerhalb eines strengen Rahmens habe ich mit generativem Design gearbeitet, auf der Suche nach einem Mittelweg zwischen Chaos und Harmonie.',
+	abk1: 'Während meiner Zeit bei <a href="https://cdlx.de/" target="_blank" rel="noopener">CDLX</a> habe ich den Entwurf für die ABK-Website gemacht. Dabei habe ich einen eher radikalen Ansatz für Usability gewählt: Innerhalb eines flexiblen UI-Rahmens habe ich mit generativem Design gearbeitet, auf der Suche nach einem Mittelweg zwischen Chaos und Harmonie.',
 	abk2: 'Ich wollte eine Oberfläche schaffen, die sich ständig weiterentwickelt und aus verschiedenen Variablen entsteht, zum Beispiel aus dem Verlauf der Nutzer.',
 	abk3: 'UX-Begriffe wie „Wiedererkennung“ spielen dabei kaum eine Rolle. Stattdessen führen Komposition und Hierarchie der einzeln generierten Elemente die Nutzer ganz selbstverständlich.',
 	abk4: 'Um der UI einen strukturellen Rahmen zu geben, habe ich ein Raster entworfen, dessen Proportionen auf dem Goldenen Schnitt basieren und in das sich die visuellen Elemente einfügen. Das harmonisierte die UI und bildete ein Gegengewicht zum anfänglichen Chaos.',
