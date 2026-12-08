@@ -40,6 +40,9 @@
 		display: flex
 		align-items: center
 		gap: 24px
+		margin-right: 14px
+		padding-right: 36px
+		border-right: 1px solid #ddd
 
 	&__link
 		padding: 6px 0
@@ -58,6 +61,20 @@
 
 	&__menu
 		position: relative
+
+	// Desktop: the menu also opens on hover (works without the script too)
+	@media (hover: hover) and (min-width: 768px)
+		&__menu:hover &__menu-list[hidden]
+			display: block
+
+	// invisible bridge between the button and the menu, so the hover doesn't break
+	&__menu-list::before
+		content: ""
+		position: absolute
+		top: -22px
+		right: 0
+		left: 0
+		height: 22px
 
 	&__menu-btn::after
 		content: ""
@@ -175,6 +192,8 @@
 
 		&__nav
 			gap: 16px
+			margin-right: 6px
+			padding-right: 24px
 
 	// Phones: no room for the name next to the menu
 	@media (max-width: 767px)
@@ -193,6 +212,8 @@
 		&__nav
 			gap: 14px
 			margin-right: auto
+			padding-right: 0
+			border-right: 0
 
 		&__link
 			font-size: 13px

@@ -28,7 +28,10 @@
 			menuButton.setAttribute( 'aria-expanded', open ? 'true' : 'false' )
 			menuList.hidden = !open
 		}
-		menuButton.addEventListener( 'click', () => setOpen( menuList.hidden ) )
+		menuButton.addEventListener( 'click', event => {
+			event.stopPropagation()
+			setOpen( menuList.hidden )
+		} )
 		document.addEventListener( 'click', event => {
 			if ( !menuList.hidden && !event.target.closest( '.topbar__menu' ) ) setOpen( false )
 		} )

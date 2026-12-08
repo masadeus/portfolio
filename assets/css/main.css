@@ -731,6 +731,9 @@ input[type=button]:focus {
   display: flex;
   align-items: center;
   gap: 24px;
+  margin-right: 14px;
+  padding-right: 36px;
+  border-right: 1px solid #ddd;
 }
 .topbar__link {
   padding: 6px 0;
@@ -748,6 +751,19 @@ input[type=button]:focus {
 }
 .topbar__menu {
   position: relative;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .topbar__menu:hover .topbar__menu-list[hidden] {
+    display: block;
+  }
+}
+.topbar__menu-list::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  right: 0;
+  left: 0;
+  height: 22px;
 }
 .topbar__menu-btn::after {
   content: "";
@@ -864,6 +880,8 @@ input[type=button]:focus {
   }
   .topbar__nav {
     gap: 16px;
+    margin-right: 6px;
+    padding-right: 24px;
   }
 }
 @media (max-width: 767px) {
@@ -883,6 +901,8 @@ input[type=button]:focus {
   .topbar__nav {
     gap: 14px;
     margin-right: auto;
+    padding-right: 0;
+    border-right: 0;
   }
   .topbar__link {
     font-size: 13px;
