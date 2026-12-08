@@ -128,7 +128,8 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 	// 04 · Closing thoughts
 	'ui.closing.1': '04 · Closing Thoughts',
 	'ui.closing.2': 'Vom Colour Space<br>zur Design Library',
-	'ui.closing.3': 'Was als Farbproblem begann, wurde zu einem Werkzeug: einer Design-Token-Architektur, auf der die Design Library aufbaut. Lösungen für die Probleme zu finden, die eine anpassbare SaaS-Plattform mit sich bringt, war herausfordernd, aber auch einer der lohnendsten Teile der Arbeit. Jede Entscheidung musste für Farben bestehen, die ich nie zu sehen bekommen würde.',
+	'ui.closing.3': 'Der Colour Space war nur der Anfang eines größeren Projekts: der Design Library für den Symmedia Hub. Er war ein notwendiger erster Schritt. Da Farbe, Kontrast und ein Großteil der Accessibility bereits geklärt waren, ließen sich die alten Komponenten viel effizienter neu gestalten.',
+	'ui.closing.4': 'Ein gemeinsamer Variablenraum zwischen den Figma-Komponenten und dem Front-End verbesserte außerdem den Handoff an die Entwickler. Er war auch der Anfang eines KI-gestützten Handoffs: Eine genaue Dokumentation gab der KI genug Kontext für genaue Ergebnisse.',
 
 	// Tools and end
 	'ui.tools.1': 'Tools',
