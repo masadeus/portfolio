@@ -933,6 +933,12 @@ input[type=button]:focus {
   .topbar__link {
     font-size: 13px;
   }
+  .topbar__link, .topbar__lang, .topbar__lang-btn {
+    white-space: nowrap;
+  }
+  .topbar__nav, .topbar__lang, .topbar__icon {
+    flex-shrink: 0;
+  }
   .topbar__nav > a.topbar__link {
     display: none;
   }
@@ -942,6 +948,14 @@ input[type=button]:focus {
     right: 12px;
     left: 12px;
     width: auto;
+  }
+}
+@media (max-width: 359px) {
+  .topbar__actions {
+    gap: 10px;
+  }
+  .topbar__link {
+    font-size: 12px;
   }
 }
 

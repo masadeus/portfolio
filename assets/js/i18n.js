@@ -23,7 +23,7 @@
 		navProjects: 'Projekte',
 		navContact: 'Kontakt',
 		navCaseStudies: 'Case Studies',
-		navSelectedWork: 'Ausgewählte Arbeiten',
+		navSelectedWork: 'Arbeiten',
 		navUxType: 'UX Case Study',
 		navUxTitle: 'Operator-Onboarding',
 		navUiType: 'UI Case Study',

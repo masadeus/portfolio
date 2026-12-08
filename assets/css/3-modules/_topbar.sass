@@ -243,6 +243,17 @@
 		&__link
 			font-size: 13px
 
+		// Never break into two lines: menu label, EN / DE and the icons stay on one row
+		&__link,
+		&__lang,
+		&__lang-btn
+			white-space: nowrap
+
+		&__nav,
+		&__lang,
+		&__icon
+			flex-shrink: 0
+
 		// Not enough room: only the Case studies menu stays
 		&__nav > a.topbar__link
 			display: none
@@ -253,6 +264,14 @@
 			right: 12px
 			left: 12px
 			width: auto
+
+	// Very narrow phones: a bit less space between the items
+	@media (max-width: 359px)
+		&__actions
+			gap: 10px
+
+		&__link
+			font-size: 12px
 
 // Case-study pages: push the header content below the fixed bar
 .case-study .cs-hero
