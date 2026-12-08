@@ -19,6 +19,17 @@
 		language: 'Sprache',
 		linkedin: 'LinkedIn-Profil',
 		email: 'Schreib mir eine E-Mail',
+		// Footer
+		footerTagline: 'Lead Product Designer. UX/UI-Design für SaaS-Produkte, die echte Probleme lösen.',
+		footerNav: 'Footer',
+		footerPages: 'Seiten',
+		footerProjects: 'Projekte',
+		footerUx: 'UX Case Study',
+		footerUi: 'UI Case Study',
+		footerContact: 'Kontakt',
+		footerTouch: 'Kontakt aufnehmen',
+		backToTop: 'Zurück nach oben',
+		backToTopShort: 'Nach oben',
 		// Case-study lightbox
 		enlargeImage: 'Bild vergrößern',
 		enlargedImage: 'Vergrößertes Bild',

@@ -1,0 +1,110 @@
+// ---------------------------------------------------------------- Case studies
+// Two link cards after the projects, so the case studies aren't hidden inside the Symmedia project.
+
+.showcase
+	position: relative
+	padding: 120px 0 140px
+	border-bottom: 1px solid #333
+
+	&__title
+		max-width: 720px
+		margin: 0 0 56px
+		color: $c-primary
+		font-size: 48px
+		font-weight: 800
+		line-height: 1.2
+		letter-spacing: -1px
+
+	&__cards
+		display: grid
+		grid-template-columns: repeat(2, minmax(0, 1fr))
+		gap: 40px
+
+	@media (max-width: 991px)
+		padding: 90px 0 100px
+
+		&__title
+			font-size: 38px
+
+	@media (max-width: 767px)
+		padding: 70px 0 80px
+
+		&__title
+			margin-bottom: 36px
+			font-size: 30px
+
+		&__cards
+			grid-template-columns: 1fr
+			gap: 28px
+
+.showcase-card
+	display: flex
+	flex-direction: column
+	overflow: hidden
+	color: $c-primary
+	background: $white
+	border-top: 4px solid $c-highlight
+	box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .25)
+	transition: transform .25s, box-shadow .25s
+
+	&:hover,
+	&:focus-visible
+		transform: translateY(-6px)
+		box-shadow: 0 22px 34px -18px rgba(0, 0, 0, .3)
+
+		.showcase-card__image img
+			transform: scale(1.04)
+
+		.showcase-card__link::after
+			transform: translateX(6px)
+
+	&__image
+		aspect-ratio: 16 / 10
+		overflow: hidden
+		background: linear-gradient(to right, #fbdbea, #dbe7fb)
+
+		img
+			display: block
+			width: 100%
+			height: 100%
+			object-fit: cover
+			object-position: top center
+			transition: transform .4s
+
+	&__body
+		display: flex
+		flex: 1
+		flex-direction: column
+		padding: 28px 28px 30px
+
+	&__eyebrow
+		margin: 0 0 8px
+		color: $c-highlight
+		font-size: 13px
+		font-weight: 700
+		letter-spacing: 2px
+		text-transform: uppercase
+
+	&__title
+		margin: 0 0 12px
+		color: $c-primary
+		font-size: 26px
+		font-weight: 800
+		line-height: 1.25
+
+	&__text
+		margin: 0 0 24px
+		font-size: 16px
+		line-height: 1.6
+
+	&__link
+		margin-top: auto
+		color: $c-highlight
+		font-size: 15px
+		font-weight: 700
+
+		&::after
+			content: "→"
+			display: inline-block
+			margin-left: 8px
+			transition: transform .25s

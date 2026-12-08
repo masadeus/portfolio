@@ -36,10 +36,24 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 	abk3: 'UX-Begriffe wie „Wiedererkennung“ spielen dabei kaum eine Rolle. Stattdessen führen Komposition und Hierarchie der einzeln generierten Elemente die Nutzer ganz selbstverständlich.',
 	abk4: 'Um der UI einen strukturellen Rahmen zu geben, habe ich ein Raster entworfen, dessen Proportionen auf dem Goldenen Schnitt basieren und in das sich die visuellen Elemente einfügen. Das harmonisierte die UI und bildete ein Gegengewicht zum anfänglichen Chaos.',
 
+	// Case studies
+	showcaseEyebrow: 'Case Studies · Symmedia Hub',
+	showcaseTitle: 'Die ganze Geschichte, von der Research bis zum UI',
+	showcaseUxEyebrow: 'UX Case Study',
+	showcaseUxTitle: 'Operator-Onboarding',
+	showcaseUxText: 'Wie Workshops, Research und ein KI-Assistent aus einem von Beratern begleiteten Setup ein Onboarding gemacht haben, das Betreiber selbst schaffen.',
+	showcaseUiEyebrow: 'UI Case Study',
+	showcaseUiTitle: 'Der Symmedia Hub Colour Space',
+	showcaseUiText: 'Eine Design-Token-Architektur mit drei Layern, die eine White-Label-Plattform mit jeder Markenfarbe funktionieren lässt, im hellen und im dunklen Theme.',
+	showcaseRead: 'Zur Case Study',
+
 	// Contact
-	contactTitle: 'Kontakt',
-	contactImage: 'assets/img/contact-visual-de.svg',
-	contactAlt: 'Kontaktdaten',
+	contactEyebrow: 'Kontakt',
+	contactTitle: 'Lass uns reden.',
+	contactLead: 'Du suchst einen Designer für dein Produkt oder willst einfach Hallo sagen? Ich freue mich, von dir zu hören.',
+	contactEmailLabel: 'Schreib mir eine E-Mail',
+	contactLinkedinLabel: 'Vernetz dich auf LinkedIn',
+	contactPhoneLabel: 'Ruf mich an',
 
 	// Page
 	pageTitle: 'Albert Mas',

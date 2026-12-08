@@ -1,0 +1,85 @@
+// ---------------------------------------------------------------- Footer (all pages)
+
+.site-footer
+	position: relative
+	color: $c-primary
+	background: $white
+	border-top: 1px solid #333
+
+	a
+		color: $c-primary
+		transition: color .2s
+
+		&:hover
+			color: $c-highlight
+
+	&__inner
+		display: grid
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)
+		gap: 40px
+		padding-top: 64px
+		padding-bottom: 48px
+
+	&__name
+		font-size: 22px
+		font-weight: 800
+
+	&__tagline
+		max-width: 340px
+		margin: 12px 0 0
+		color: $c-secondary
+		font-size: 15px
+		line-height: 1.6
+
+	&__label
+		margin: 4px 0 14px
+		color: $c-highlight
+		font-size: 13px
+		font-weight: 700
+		letter-spacing: 2px
+		text-transform: uppercase
+
+	&__col ul
+		display: grid
+		gap: 10px
+		margin: 0
+		padding: 0
+		list-style: none
+		font-size: 15px
+
+	&__bottom
+		display: flex
+		align-items: center
+		justify-content: space-between
+		padding-top: 22px
+		padding-bottom: 22px
+		border-top: 1px solid #e6e6e6
+		color: $c-secondary
+		font-size: 14px
+
+		p
+			margin: 0
+
+	&__top
+		display: inline-flex
+		align-items: center
+		gap: 10px
+		font-size: 14px
+		font-weight: 700
+
+		svg
+			width: 18px
+			fill: $c-highlight
+			transition: transform .2s
+
+		&:hover svg
+			transform: translateY(-3px)
+
+	@media (max-width: 767px)
+		&__inner
+			grid-template-columns: 1fr 1fr
+			gap: 32px
+			padding-top: 48px
+
+		&__brand
+			grid-column: 1 / -1
