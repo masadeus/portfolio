@@ -36,8 +36,9 @@
 
 		&__cards
 			grid-template-columns: 1fr
-			gap: 24px
-			max-width: 280px
+			gap: 28px
+			// a little room on each side, centred
+			margin: 0 14px
 
 .showcase-card
 	display: flex
@@ -115,26 +116,3 @@
 			margin-left: 8px
 			transition: transform .25s
 
-// Phones: more compact cards
-@media (max-width: 767px)
-	.showcase-card
-		&__image
-			aspect-ratio: 5 / 2
-
-		&__body
-			padding: 16px 18px 18px
-
-		&__eyebrow
-			font-size: 11px
-
-		&__title
-			margin-bottom: 8px
-			font-size: 19px
-
-		&__text
-			margin-bottom: 14px
-			font-size: 14px
-			line-height: 1.5
-
-		&__link
-			font-size: 14px
