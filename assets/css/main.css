@@ -2109,7 +2109,7 @@ input[type=button]:focus {
   height: 1040px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background-image: linear-gradient(to right, #fbdbea, #dbe7fb);
+  background-image: linear-gradient(to right, #fbdbea, #d1f4f1);
   opacity: 0.8;
 }
 @media (max-width: 1199px) {
@@ -2496,7 +2496,7 @@ input[type=button]:focus {
   width: min(980px, calc(59.84vw - 146.8px));
   height: min(980px, calc(59.84vw - 146.8px));
   border-radius: 50%;
-  background-image: linear-gradient(to right, #e6dcfb, #d6ecf7, #d3f5e8);
+  background-image: linear-gradient(to right, #fbf2dc, #d6ecf7, #e4def6);
   opacity: 0.7;
   transform: translate(-50%, -50%);
   z-index: 1;
