@@ -825,6 +825,9 @@ input[type=button]:focus {
 .topbar__lang {
   display: flex;
   align-items: center;
+  margin-right: 2px;
+  padding-right: 24px;
+  border-right: 1px solid #ddd;
 }
 .topbar__lang > * + *::before {
   content: "/";
@@ -901,6 +904,11 @@ input[type=button]:focus {
   .topbar__nav {
     gap: 14px;
     margin-right: auto;
+    padding-right: 0;
+    border-right: 0;
+  }
+  .topbar__lang {
+    margin-right: 0;
     padding-right: 0;
     border-right: 0;
   }
@@ -2461,8 +2469,9 @@ input[type=button]:focus {
   top: 420px;
   left: calc(1180px + 1vw - .5 * var(--w));
   right: auto;
-  width: calc(980px * var(--w) / 868px);
-  height: calc(980px * var(--w) / 868px);
+  width: min(980px, calc(59.84vw - 146.8px));
+  height: min(980px, calc(59.84vw - 146.8px));
+  border-radius: 50%;
   background-image: linear-gradient(to right, #e6dcfb, #d6ecf7, #d3f5e8);
   opacity: 0.7;
   transform: translate(-50%, -50%);
@@ -2474,6 +2483,7 @@ input[type=button]:focus {
     left: 320px;
     width: 540px;
     height: 540px;
+    border-radius: 50%;
   }
 }
 

@@ -443,8 +443,10 @@ summary
 		top: 420px
 		left: calc(1180px + 1vw - .5 * var(--w))
 		right: auto
-		width: calc(980px * var(--w) / 868px)
-		height: calc(980px * var(--w) / 868px)
+		// 980/868 of the image width, written out so every browser can calculate it
+		width: min(980px, calc(59.84vw - 146.8px))
+		height: min(980px, calc(59.84vw - 146.8px))
+		border-radius: 50%
 		background-image: linear-gradient(to right, #e6dcfb, #d6ecf7, #d3f5e8)
 		opacity: .7
 		transform: translate(-50%, -50%)
@@ -456,6 +458,7 @@ summary
 			left: 320px
 			width: 540px
 			height: 540px
+			border-radius: 50%
 
 /************************* Sojournal *************************/
 
