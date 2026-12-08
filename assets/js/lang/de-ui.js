@@ -138,7 +138,5 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 	'ui.tools.4': '&copy; 2026 Albert Mas',
 	'ui.tools.5': 'Colour Space und Design Library',
 	'ui.tools.6': 'Figma Design Tokens',
-	'ui.tools.7': 'KI-Tools · Design Library',
-	'ui.tools.8': 'Nicht für den Colour Space genutzt: Sie kamen später dazu, für die größere Design Library.',
 	'ui.tools.9': 'Claude, über MCP mit Figma verbunden'
 } )
