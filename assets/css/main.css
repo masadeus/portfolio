@@ -2914,26 +2914,11 @@ body .contact__lead {
   }
 }
 @media (max-width: 767px) {
-  html:has(.web-design) {
-    scroll-snap-type: y proximity;
-  }
-
-  .home-hero,
-.showcase,
-.contact {
-    scroll-snap-align: start;
-  }
-
-  .site-footer {
-    scroll-snap-align: end;
-  }
-
   .snap-anchor {
     position: absolute;
     left: 0;
     width: 1px;
     pointer-events: none;
-    scroll-snap-align: center;
   }
 
   body .web-design .project .project-copy-container {
