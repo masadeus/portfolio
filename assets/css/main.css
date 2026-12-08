@@ -520,9 +520,6 @@ input[type=button]:focus {
   .blurb__heading {
     font-weight: 800;
   }
-  .blurb__heading + .blurb__heading {
-    display: none;
-  }
 }
 .blurb__copy {
   font-weight: 700;
