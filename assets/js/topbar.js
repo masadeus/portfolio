@@ -1,5 +1,4 @@
-// Top bar: gets a light background once the page scrolls.
-// On the homepage, "Albert Mas" scrolls back up without adding #top to the address.
+// Top bar: gets a light background once the page scrolls (on the homepage the name appears then too).
 // Footer links with class js-to-top scroll back up too.
 ( function () {
 	const topbar = document.querySelector( '.topbar' )
@@ -9,11 +8,32 @@
 	update()
 	window.addEventListener( 'scroll', update, { passive: true } )
 
-	const name = topbar.querySelector( '.topbar__name' )
-	if ( name && name.getAttribute( 'href' ).startsWith( '#' ) ) {
-		name.addEventListener( 'click', event => {
+	// Links to a section of the same page ("Albert Mas", "Projects" on the homepage)
+	// scroll there smoothly without adding #top / #work to the address
+	topbar.querySelectorAll( 'a[href^="#"]' ).forEach( link => {
+		link.addEventListener( 'click', event => {
+			const id = link.getAttribute( 'href' ).slice( 1 )
+			const target = id === 'top' ? null : document.getElementById( id )
 			event.preventDefault()
-			window.scrollTo( { top: 0, behavior: 'smooth' } )
+			if ( target ) target.scrollIntoView( { behavior: 'smooth' } )
+			else window.scrollTo( { top: 0, behavior: 'smooth' } )
+		} )
+	} )
+
+	// "Case studies" menu: opens on click, closes on a click outside or Escape
+	const menuButton = topbar.querySelector( '.topbar__menu-btn' )
+	const menuList = topbar.querySelector( '.topbar__menu-list' )
+	if ( menuButton && menuList ) {
+		const setOpen = open => {
+			menuButton.setAttribute( 'aria-expanded', open ? 'true' : 'false' )
+			menuList.hidden = !open
+		}
+		menuButton.addEventListener( 'click', () => setOpen( menuList.hidden ) )
+		document.addEventListener( 'click', event => {
+			if ( !menuList.hidden && !event.target.closest( '.topbar__menu' ) ) setOpen( false )
+		} )
+		document.addEventListener( 'keydown', event => {
+			if ( event.key === 'Escape' && !menuList.hidden ) { setOpen( false ); menuButton.focus() }
 		} )
 	}
 

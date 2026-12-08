@@ -19,6 +19,13 @@
 		language: 'Sprache',
 		linkedin: 'LinkedIn-Profil',
 		email: 'Schreib mir eine E-Mail',
+		navMain: 'Hauptnavigation',
+		navProjects: 'Projekte',
+		navCaseStudies: 'Case Studies',
+		navUxType: 'UX Case Study',
+		navUxTitle: 'Operator-Onboarding',
+		navUiType: 'UI Case Study',
+		navUiTitle: 'Der Symmedia Hub Colour Space',
 		// Footer
 		footerTagline: 'Lead Product Designer. UX/UI-Design für SaaS-Produkte, die echte Probleme lösen.',
 		footerNav: 'Footer',

@@ -720,6 +720,86 @@ input[type=button]:focus {
   color: #585858;
   font-size: 16px;
   font-weight: 800;
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+.topbar--home:not(.topbar--scrolled) .topbar__name {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.topbar__link {
+  padding: 6px 0;
+  color: #585858;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.topbar__link:hover, .topbar__link[aria-expanded=true] {
+  color: #77acaa;
+}
+.topbar__menu {
+  position: relative;
+}
+.topbar__menu-btn::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.topbar__menu-btn[aria-expanded=true]::after {
+  margin-bottom: -1px;
+  transform: rotate(-135deg);
+}
+.topbar__menu-list {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: -16px;
+  width: 300px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  border-top: 4px solid #77acaa;
+  box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.3);
+}
+.topbar__menu-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  color: #585858;
+  transition: background-color 0.2s;
+}
+.topbar__menu-list a:hover, .topbar__menu-list a:focus-visible {
+  background: #eef8f8;
+}
+.topbar__menu-list a[aria-current=page] .topbar__menu-title {
+  color: #77acaa;
+}
+.topbar__menu-type {
+  color: #77acaa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.topbar__menu-title {
+  font-size: 15px;
+  font-weight: 700;
 }
 .topbar__actions {
   display: flex;
@@ -778,12 +858,41 @@ input[type=button]:focus {
   color: #77acaa;
   transform: translateY(-2px);
 }
+@media (max-width: 991px) {
+  .topbar__actions {
+    gap: 18px;
+  }
+  .topbar__nav {
+    gap: 16px;
+  }
+}
 @media (max-width: 767px) {
   .topbar {
     height: 56px;
   }
+  .topbar__name {
+    display: none;
+  }
+  .topbar__inner {
+    justify-content: flex-end;
+  }
   .topbar__actions {
-    gap: 16px;
+    flex: 1;
+    gap: 14px;
+  }
+  .topbar__nav {
+    gap: 14px;
+    margin-right: auto;
+  }
+  .topbar__link {
+    font-size: 13px;
+  }
+  .topbar__menu-list {
+    position: fixed;
+    top: 56px;
+    right: 12px;
+    left: 12px;
+    width: auto;
   }
 }
 

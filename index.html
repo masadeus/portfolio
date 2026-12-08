@@ -15,10 +15,31 @@
 <body>
 
 	<!-- SECTION: Top bar -->
-	<div class="topbar">
+	<div class="topbar topbar--home">
 		<div class="topbar__inner wrapper--large">
 			<a class="topbar__name" href="#top">Albert Mas</a>
 			<div class="topbar__actions">
+				<nav class="topbar__nav" aria-label="Main" data-i18n-aria="navMain">
+					<a class="topbar__link" href="#work" data-i18n="navProjects">Projects</a>
+					<div class="topbar__menu">
+						<button type="button" class="topbar__link topbar__menu-btn" aria-expanded="false" aria-controls="topbar-case-studies"
+							data-i18n="navCaseStudies">Case studies</button>
+						<ul class="topbar__menu-list" id="topbar-case-studies" hidden>
+							<li>
+								<a href="UX-case-study/index.html">
+									<span class="topbar__menu-type" data-i18n="navUxType">UX case study</span>
+									<span class="topbar__menu-title" data-i18n="navUxTitle">Operator onboarding</span>
+								</a>
+							</li>
+							<li>
+								<a href="UI-case-study/index.html">
+									<span class="topbar__menu-type" data-i18n="navUiType">UI case study</span>
+									<span class="topbar__menu-title" data-i18n="navUiTitle">The Symmedia Hub colour space</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</nav>
 				<div class="topbar__lang" role="group" aria-label="Language" data-i18n-aria="language">
 					<button type="button" class="topbar__lang-btn" data-lang="en" lang="en">EN</button>
 					<button type="button" class="topbar__lang-btn" data-lang="de" lang="de">DE</button>
@@ -42,7 +63,7 @@
 	<header id="top" class="home-hero">
 		<div class="home-hero__inner wrapper--large">
 			<div class="home-hero__copy">
-				<!-- <p class="cs-eyebrow">Albert Mas · Portfolio</p> -->
+				<p class="cs-eyebrow">Albert Mas · Portfolio</p>
 				<h1 class="home-hero__title" data-i18n="heroTitle">Hi, I'm Albert.<br>I design digital products.</h1>
 				<p class="home-hero__lead">
 					<span class="home-hero__wrap" aria-hidden="true"></span>

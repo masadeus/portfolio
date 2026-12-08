@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------- Top bar
-// Fixed bar: name on the left; language switch, LinkedIn and email on the right.
+// Fixed bar: name on the left; Projects, Case studies menu, language switch, LinkedIn and email on the right.
 // Transparent over the hero, gets a light background once the page scrolls.
+// On the homepage the name only appears once the page scrolls (the hero already says "Albert").
 
 .topbar
 	position: fixed
@@ -28,6 +29,88 @@
 		color: $c-primary
 		font-size: 16px
 		font-weight: 800
+		transition: opacity .3s, transform .3s, visibility .3s
+
+	&--home:not(.topbar--scrolled) &__name
+		visibility: hidden
+		opacity: 0
+		transform: translateY(-6px)
+
+	&__nav
+		display: flex
+		align-items: center
+		gap: 24px
+
+	&__link
+		padding: 6px 0
+		color: $c-primary
+		font: inherit
+		font-size: 14px
+		font-weight: 700
+		background: none
+		border: 0
+		cursor: pointer
+		transition: color .2s
+
+		&:hover,
+		&[aria-expanded="true"]
+			color: $c-highlight
+
+	&__menu
+		position: relative
+
+	&__menu-btn::after
+		content: ""
+		display: inline-block
+		width: 6px
+		height: 6px
+		margin: 0 0 3px 8px
+		border-right: 2px solid currentColor
+		border-bottom: 2px solid currentColor
+		transform: rotate(45deg)
+		transition: transform .2s
+
+	&__menu-btn[aria-expanded="true"]::after
+		margin-bottom: -1px
+		transform: rotate(-135deg)
+
+	&__menu-list
+		position: absolute
+		top: calc(100% + 14px)
+		right: -16px
+		width: 300px
+		margin: 0
+		padding: 8px
+		list-style: none
+		background: $white
+		border-top: 4px solid $c-highlight
+		box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .3)
+
+		a
+			display: flex
+			flex-direction: column
+			gap: 3px
+			padding: 12px 14px
+			color: $c-primary
+			transition: background-color .2s
+
+			&:hover,
+			&:focus-visible
+				background: #eef8f8
+
+			&[aria-current="page"] .topbar__menu-title
+				color: $c-highlight
+
+	&__menu-type
+		color: $c-highlight
+		font-size: 11px
+		font-weight: 700
+		letter-spacing: 1.5px
+		text-transform: uppercase
+
+	&__menu-title
+		font-size: 15px
+		font-weight: 700
 
 	&__actions
 		display: flex
@@ -86,11 +169,40 @@
 			color: $c-highlight
 			transform: translateY(-2px)
 
+	@media (max-width: 991px)
+		&__actions
+			gap: 18px
+
+		&__nav
+			gap: 16px
+
+	// Phones: no room for the name next to the menu
 	@media (max-width: 767px)
 		height: 56px
 
+		&__name
+			display: none
+
+		&__inner
+			justify-content: flex-end
+
 		&__actions
-			gap: 16px
+			flex: 1
+			gap: 14px
+
+		&__nav
+			gap: 14px
+			margin-right: auto
+
+		&__link
+			font-size: 13px
+
+		&__menu-list
+			position: fixed
+			top: 56px
+			right: 12px
+			left: 12px
+			width: auto
 
 // Case-study pages: push the header content below the fixed bar
 .case-study .cs-hero
