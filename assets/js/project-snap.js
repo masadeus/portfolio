@@ -1,4 +1,4 @@
-// Phones, homepage: a quick swipe goes straight to the next (or previous) stop,
+// Phones and tablets, homepage: a quick swipe goes straight to the next (or previous) stop,
 // a slow drag scrolls normally. Stops: the top of the page, each project centred on the screen,
 // the case studies, contact and the end of the page.
 // Each project gets an invisible marker (.snap-anchor) covering its picture and its text.
@@ -7,7 +7,10 @@
 ( function () {
 	const sections = [ ...document.querySelectorAll( '.web-design' ) ]
 	if ( !sections.length ) return
-	const phone = window.matchMedia( '(max-width: 767px)' )
+	// Phones, and tablets that are only touched (no mouse or trackpad): any width up to 1400px
+	const phoneSize = window.matchMedia( '(max-width: 767px)' )
+	const touchOnly = window.matchMedia( '(hover: none) and (pointer: coarse) and (max-width: 1400px)' )
+	const phone = { get matches () { return phoneSize.matches || touchOnly.matches } }
 
 	const markers = sections.map( section => {
 		const marker = document.createElement( 'div' )

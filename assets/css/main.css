@@ -3125,8 +3125,13 @@ body .contact__lead {
     transform: translate(-50%, -50%);
   }
   .web-design.sojournal.symmedia .project img {
-    top: 430px;
-    left: calc(50% - 120px);
+    top: 360px;
+    left: -40px;
+    width: 225%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    transform: none;
   }
   .web-design.sojournal.symmedia .project.shown {
     max-height: 1230px;
@@ -3167,10 +3172,29 @@ body .contact__lead {
   }
 
   .web-design.sojournal.symmedia .web-design__visual {
-    --w: calc(68vw - 130px);
+    --w: calc(80vw - 130px);
+  }
+  .web-design.sojournal.symmedia .web-design__visual img {
+    margin-left: calc(1380px + 1vw - 1.5 * var(--w));
   }
   .web-design.sojournal.symmedia .web-design__visual .circle {
+    left: calc(1260px + 1vw - .5 * var(--w));
     width: calc(1.129 * var(--w));
     height: calc(1.129 * var(--w));
+  }
+
+  .web-design.sojournal:not(.symmedia) > .web-design__visual img {
+    transform: translateX(calc(50% + 55px));
+  }
+  .web-design.sojournal:not(.symmedia) > .web-design__visual .circle {
+    top: -135px;
+    right: auto;
+    left: 355px;
+    width: 950px;
+    height: 950px;
+    transform: none;
+  }
+  .web-design.sojournal:not(.symmedia) .project .project-copy-container {
+    top: 196px;
   }
 }

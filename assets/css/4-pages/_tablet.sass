@@ -97,10 +97,16 @@
 				height: 92vw
 				transform: translate(-50%, -50%)
 
-		// opened: the text above, the detail picture under it
+		// opened: the text above, the detail picture under it, 1.5 times bigger, from the left edge
+		// (so the desktop screen and its cards show), just under the buttons
 		.project img
-			top: 430px
-			left: calc(50% - 120px)
+			top: 360px
+			left: -40px
+			width: 225%
+			height: auto
+			max-width: none
+			max-height: none
+			transform: none
 
 		.project.shown
 			max-height: 1230px
@@ -137,10 +143,32 @@
 		font-size: 18px
 		font-weight: 400
 
+	// Symmedia: the picture much bigger, its right edge a little closer to the text
 	.web-design.sojournal.symmedia
 		.web-design__visual
-			--w: calc(68vw - 130px)
+			--w: calc(80vw - 130px)
+
+		.web-design__visual img
+			margin-left: calc(1380px + 1vw - 1.5 * var(--w))
 
 		.web-design__visual .circle
+			left: calc(1260px + 1vw - .5 * var(--w))
 			width: calc(1.129 * var(--w))
 			height: calc(1.129 * var(--w))
+
+	// Sojournal: the picture a little closer to the title, a smaller circle further right
+	.web-design.sojournal:not(.symmedia)
+		> .web-design__visual img
+			transform: translateX(calc(50% + 55px))
+
+		> .web-design__visual .circle
+			top: -135px
+			right: auto
+			left: 355px
+			width: 950px
+			height: 950px
+			transform: none
+
+		// opened: the text starts closer under "Seen enough!"
+		.project .project-copy-container
+			top: 196px
