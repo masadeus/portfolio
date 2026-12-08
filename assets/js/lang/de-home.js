@@ -14,6 +14,7 @@ window.I18N_DE = Object.assign( window.I18N_DE || {}, {
 	// Symmedia
 	symmediaShort: 'Ein SaaS-Tool für die sichere Fernwartung von Industriemaschinen',
 	symmedia1: 'Der <a href="https://symmedia.de/" target="_blank" rel="noopener">Symmedia Hub</a> ist eine Plattform, die Maschinenhersteller, Betreiber und Servicepartner sicher miteinander verbindet.',
+	symmediaImageAlt: 'Vier Screens der mobilen App des Symmedia Hub in verschiedenen Markenfarben: die Startseiten von Vandervort, Innovate und FEMO und die Liste der Collaborations',
 	symmedia2: 'Als Lead Product Designer war ich für das UX- und UI-Design der Plattform verantwortlich – zu viel, um es in einem Satz zu erklären. Wirf einen Blick in die UX- oder die UI-Case-Study des Projekts.',
 
 	// Automat.li

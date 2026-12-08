@@ -415,13 +415,36 @@ summary
 /************************* Symmedia *************************/
 
 .web-design.sojournal.symmedia
+	// Isometric screens (symmedia-hub-iso): same screen scale and centre as the old symmedia_small.png
+	// Full size (868px) on wide screens. Narrower windows shrink it so it never runs off the left
+	// edge (at least 30px in), with its right edge ~100px left of the text, as with the old image.
+	// The figure's left edge is at 52vw - 1400px and the image is shifted by translateX(50%) of its
+	// width, hence the margin formula; the top margin keeps the vertical centre (height = width * .552).
+	.web-design__visual
+		--w: min(868px, calc(53vw - 130px))
+
+	.web-design__visual img
+		width: var(--w)
+		max-width: none
+		height: auto
+		margin: calc(75px + (868px - var(--w)) * .276) 0 0 calc(1300px + 1vw - 1.5 * var(--w))
+
+	// Phones: centred (the image is shifted by translateX(-50%) there)
+	@media (max-width: 767px)
+		.web-design__visual
+			--w: min(482px, calc(100vw - 30px))
+
+		.web-design__visual img
+			margin: calc(42px + (482px - var(--w)) * .276) 0 0 0
+
 	// Centered behind the phones; lilac to mint, same pastel lightness as the other circles
+	// follows the image: 120px left of and 105px below its centre, and scales with it
 	.web-design__visual .circle
 		top: 420px
-		left: 780px
+		left: calc(1180px + 1vw - .5 * var(--w))
 		right: auto
-		width: 980px
-		height: 980px
+		width: calc(980px * var(--w) / 868px)
+		height: calc(980px * var(--w) / 868px)
 		background-image: linear-gradient(to right, #e6dcfb, #d6ecf7, #d3f5e8)
 		opacity: .7
 		transform: translate(-50%, -50%)

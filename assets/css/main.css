@@ -2305,12 +2305,29 @@ input[type=button]:focus {
 }
 
 /************************* Symmedia *************************/
+.web-design.sojournal.symmedia .web-design__visual {
+  --w: min(868px, calc(53vw - 130px));
+}
+.web-design.sojournal.symmedia .web-design__visual img {
+  width: var(--w);
+  max-width: none;
+  height: auto;
+  margin: calc(75px + (868px - var(--w)) * .276) 0 0 calc(1300px + 1vw - 1.5 * var(--w));
+}
+@media (max-width: 767px) {
+  .web-design.sojournal.symmedia .web-design__visual {
+    --w: min(482px, calc(100vw - 30px));
+  }
+  .web-design.sojournal.symmedia .web-design__visual img {
+    margin: calc(42px + (482px - var(--w)) * .276) 0 0 0;
+  }
+}
 .web-design.sojournal.symmedia .web-design__visual .circle {
   top: 420px;
-  left: 780px;
+  left: calc(1180px + 1vw - .5 * var(--w));
   right: auto;
-  width: 980px;
-  height: 980px;
+  width: calc(980px * var(--w) / 868px);
+  height: calc(980px * var(--w) / 868px);
   background-image: linear-gradient(to right, #e6dcfb, #d6ecf7, #d3f5e8);
   opacity: 0.7;
   transform: translate(-50%, -50%);
